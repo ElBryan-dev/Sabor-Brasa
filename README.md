@@ -1,27 +1,54 @@
+<div align="center">
+
 # Sabor a Brasa
 
-Página web de una pollería en Miraflores, con carta interactiva y reserva de mesas.
+**Tradición que se siente, sabor que trasciende.**
 
-**Ver la página: https://elbryan-dev.github.io/Sabor-Brasa/**
+Página web de una pollería en Miraflores, con carta interactiva,<br>reserva de mesas y panel para el personal.
 
-[![Portada de Sabor a Brasa](docs/portada.webp)](https://elbryan-dev.github.io/Sabor-Brasa/)
+### [Ver la página](https://elbryan-dev.github.io/Sabor-Brasa/) &nbsp;·&nbsp; [Carta](https://elbryan-dev.github.io/Sabor-Brasa/menu.html) &nbsp;·&nbsp; [Panel](https://elbryan-dev.github.io/Sabor-Brasa/admin.html)
 
-## Qué tiene
+<a href="https://elbryan-dev.github.io/Sabor-Brasa/"><img src="docs/inicio.webp" width="880" alt="Recorrido por la página de inicio"></a>
 
-- [Inicio](https://elbryan-dev.github.io/Sabor-Brasa/) con los platos de la casa, los ambientes del local y el formulario de reservas.
-- [Carta](https://elbryan-dev.github.io/Sabor-Brasa/menu.html) a pantalla completa, un plato a la vez. Se recorre con scroll, con las flechas o desde las miniaturas.
-- Reservas por zona, fecha y hora, con los asientos libres de cada turno. Con el código y el celular se puede cambiar el horario o cancelar.
-- [Panel del personal](https://elbryan-dev.github.io/Sabor-Brasa/admin.html) para ver las reservas del día, cambiar su estado y exportarlas a CSV. PIN: `1234`.
+</div>
 
-![Platos de la casa](docs/platos.webp)
+## La carta
 
-![Carta](docs/carta.webp)
+Un plato por pantalla, cada uno con su color. Se pasa con scroll, con las flechas del teclado o tocando las miniaturas.
 
-## Tecnologías
+<a href="https://elbryan-dev.github.io/Sabor-Brasa/menu.html"><img src="docs/carta.webp" width="880" alt="Cambio de platos en la carta"></a>
 
-HTML, CSS y JavaScript, sin frameworks. Las animaciones usan GSAP y Lenis, y el humo de la portada es un shader en WebGL. Las reservas se guardan en `localStorage`.
+## Reservas
 
-## Usarlo en local
+<table>
+<tr>
+<td width="50%"><img src="docs/reservas.webp" alt="Formulario de reserva con zonas, horarios y resumen"></td>
+<td width="50%"><img src="docs/panel.webp" alt="Panel del personal con las reservas del día"></td>
+</tr>
+<tr>
+<td valign="top"><b>Cliente</b><br>Elige zona, día y hora, y ve los asientos libres de cada turno. Recibe un código para cambiar el horario o cancelar.</td>
+<td valign="top"><b>Personal</b><br>Reservas del día, ocupación por zona, cambios de estado y exportación a CSV. Se entra con el PIN <code>1234</code>.</td>
+</tr>
+</table>
+
+## En el celular
+
+<img src="docs/celular.webp" alt="Portada, carta y reservas en el celular">
+
+## Hecho con
+
+HTML, CSS y JavaScript, sin frameworks. GSAP y Lenis para las animaciones, WebGL para el humo de la portada y `localStorage` para las reservas.
+
+```
+├── index.html     inicio y reservas
+├── menu.html      carta
+├── admin.html     panel del personal
+├── css/
+├── js/
+└── assets/        platos, recortes, ambientes y fuentes
+```
+
+## Probarlo en local
 
 ```bash
 git clone https://github.com/ElBryan-dev/Sabor-Brasa.git
@@ -29,8 +56,4 @@ cd Sabor-Brasa
 python3 -m http.server 8000
 ```
 
-Abrir `http://localhost:8000`.
-
-## Créditos
-
-Parte de las fotos son de [Unsplash](https://unsplash.com). Tipografías: Marcellus y Hanken Grotesk.
+Y abrir `http://localhost:8000`.
