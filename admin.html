@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel de Reservas | Sabor a Brasa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/llama.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin-body">
@@ -16,7 +14,7 @@
     <!-- Login -->
     <section id="login-screen" class="login-screen">
         <form id="login-form" class="login-card">
-            <a href="index.html" class="logo">Sabor<span>Brasa</span></a>
+            <a href="index.html" class="logo">Sabor a Brasa</a>
             <p class="login-sub">Panel de reservas &middot; Personal</p>
             <label for="pin">PIN de acceso</label>
             <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="••••" required>
@@ -29,7 +27,7 @@
     <!-- Panel -->
     <div id="admin-app" class="admin-app" hidden>
         <header class="admin-header">
-            <a href="index.html" class="logo">Sabor<span>Brasa</span></a>
+            <a href="index.html" class="logo">Sabor a Brasa</a>
             <span class="admin-tag">Reservas</span>
             <div class="admin-header-actions">
                 <a href="index.html" class="admin-link">Ver sitio</a>
@@ -48,7 +46,7 @@
 
                 <div class="date-nav" id="date-nav">
                     <button type="button" class="icon-btn" id="prev-day" aria-label="Día anterior">‹</button>
-                    <input type="date" id="admin-date">
+                    <input type="date" id="admin-date" aria-label="Fecha">
                     <button type="button" class="icon-btn" id="next-day" aria-label="Día siguiente">›</button>
                     <button type="button" class="chip-btn" id="today-btn">Hoy</button>
                 </div>
@@ -85,11 +83,11 @@
                 <div class="panel-head">
                     <h2>Reservas</h2>
                     <div class="filters">
-                        <input type="search" id="search" placeholder="Buscar nombre, código o celular">
-                        <select id="status-filter">
+                        <input type="search" id="search" aria-label="Buscar reservas" placeholder="Buscar nombre, código o celular">
+                        <select id="status-filter" aria-label="Filtrar por estado">
                             <option value="">Todos los estados</option>
                         </select>
-                        <select id="zone-filter">
+                        <select id="zone-filter" aria-label="Filtrar por zona">
                             <option value="">Todas las zonas</option>
                         </select>
                     </div>

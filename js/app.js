@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nav.classList.toggle('active', open);
             menuToggle.classList.toggle('open', open);
             menuToggle.setAttribute('aria-expanded', String(open));
+            menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            document.body.style.overflow = open ? 'hidden' : '';
         };
         menuToggle.addEventListener('click', () => setOpen(!nav.classList.contains('active')));
         nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
@@ -183,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Procesando Mesa...';
+            submitBtn.textContent = 'Apartando tu mesa…';
             submitBtn.disabled = true;
 
             setTimeout(() => {
@@ -256,7 +258,12 @@ document.addEventListener('DOMContentLoaded', () => {
         $('#modal-accept-btn').addEventListener('click', closeModal);
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'Tab') { // el foco no sale del ticket
+                const foco = [...modal.querySelectorAll('a[href], button')], i = foco.indexOf(document.activeElement);
+                if (e.shiftKey ? i <= 0 : i === foco.length - 1) { e.preventDefault(); foco[e.shiftKey ? foco.length - 1 : 0].focus(); }
+            }
         });
         $('#copy-code-btn').addEventListener('click', async () => {
             const code = $('#summary-code').textContent;

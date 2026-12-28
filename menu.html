@@ -4,214 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carta | Sabor a Brasa</title>
-    <meta name="description" content="Carta de Sabor a Brasa: pollo a la brasa, parrillas, acompañamientos y bebidas peruanas.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/menu-aesthetic.css">
+    <meta name="description" content="Carta de Sabor a Brasa: pollo a la brasa, parrillas, guarniciones y bebidas peruanas.">
+    <meta name="theme-color" content="#240a1f">
+    <link rel="icon" href="assets/llama.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fuentes/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/carta.css">
 </head>
-<body>
+<body class="carta">
     <a href="#pollo-entero" class="skip-link">Ir a la carta</a>
+    <h1 class="solo-lector">Carta de Sabor a Brasa</h1>
     <header class="menu-header">
-        <a href="index.html" class="back-link">← Volver</a>
-        
-        <nav class="category-nav" aria-label="Categorías del Menú">
-            <button class="cat-pill active" data-target="pollo-entero" aria-current="true">01 Brasas</button>
-            <button class="cat-pill" data-target="parrilla">02 Grill</button>
-            <button class="cat-pill" data-target="papas">03 Sides</button>
-            <button class="cat-pill" data-target="incagold">04 Drinks</button>
+        <a href="index.html" class="logo" aria-label="Sabor a Brasa, volver al inicio">Sabor a Brasa</a>
+        <nav class="category-nav" aria-label="Categorías de la carta">
+            <button type="button" class="cat-pill active" data-target="pollo-entero" aria-current="true">Brasas</button>
+            <button type="button" class="cat-pill" data-target="parrilla">Parrilla</button>
+            <button type="button" class="cat-pill" data-target="papas">Guarniciones</button>
+            <button type="button" class="cat-pill" data-target="incagold">Bebidas</button>
         </nav>
-
-        <div class="header-right">
-            <a href="index.html#reservas" class="menu-reserve-btn">Reservar Mesa</a>
-        </div>
+        <a href="index.html#reservas" class="btn-primary menu-reserve-btn">Reservar mesa</a>
     </header>
 
-    <div class="magazine-container">
-        <!-- CATEGORY: SPECIALS -->
-        <!-- Slide 1: Pollo a la Brasa Entero -->
-        <section class="menu-slide" id="pollo-entero">
-            <div class="slide-image">
-                <img fetchpriority="high" src="assets/pollo a la brasa entero.jpg" alt="Pollo a la Brasa Entero">
-            </div>
+    <canvas class="lienzo-carta" id="lienzo-carta" aria-hidden="true"></canvas>
+
+    <!-- Para agregar un plato: copia una <section>, cambia id, data-img, data-color y textos -->
+    <main class="magazine-container" tabindex="-1">
+        <section class="menu-slide" id="pollo-entero" data-img="assets/platos/pollo-entero.webp" data-color="#ff4a1c" data-foco=".3,.4" style="--c:#ff4a1c;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/pollo-entero.webp" alt="Pollo Entero" fetchpriority="high"></div>
             <div class="slide-content">
-                <span class="slide-category">01 / Specials</span>
-                <h1 class="slide-title">Pollo<span>Entero</span></h1>
+                <h2 class="slide-title">Pollo entero</h2>
+                <p class="slide-price">S/ 72.00</p>
                 <p class="slide-description">La joya de la corona. Marinado por 24 horas con nuestra receta secreta de especias peruanas, asado al carbón hasta alcanzar la perfección dorada y jugosa.</p>
-                <div class="dish-tag">✦ Maridaje sugerido: Chicha Morada artesanal o Cerveza Cusqueña Trigo</div>
-                <div class="slide-price">S/ 72.00</div>
+                <p class="dish-tag">Maridaje sugerido: Chicha Morada artesanal o Cerveza Cusqueña Trigo</p>
             </div>
         </section>
-
-        <!-- Slide 2: Medio Pollo a la Brasa -->
-        <section class="menu-slide" id="medio-pollo">
+        <section class="menu-slide" id="medio-pollo" data-img="assets/platos/medio-pollo.webp" data-color="#ffb21a" data-foco=".5,.6" style="--c:#ffb21a;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/medio-pollo.webp" alt="Medio Pollo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">02 / Specials</span>
-                <h2 class="slide-title">Medio<span>Pollo</span></h2>
+                <h2 class="slide-title">Medio pollo</h2>
+                <p class="slide-price">S/ 38.00</p>
                 <p class="slide-description">La mitad de nuestra perfección. Ideal para compartir o para un apetito voraz que busca el equilibrio entre pecho y pierna.</p>
-                <div class="slide-price">S/ 38.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/medio pollo a la brasa.jpg" alt="Medio Pollo a la Brasa">
             </div>
         </section>
-
-        <!-- Slide 3: Cuarto de Pollo -->
-        <section class="menu-slide" id="cuarto-pollo">
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/cuarto de pollo.jpg" alt="Cuarto de Pollo">
-            </div>
+        <section class="menu-slide" id="cuarto-pollo" data-img="assets/platos/cuarto-pollo.webp" data-color="#f0468a" data-foco=".42,.62" style="--c:#f0468a;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/cuarto-pollo.webp" alt="Cuarto Pollo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">03 / Specials</span>
-                <h2 class="slide-title">Cuarto<span>Pollo</span></h2>
+                <h2 class="slide-title">Cuarto de pollo</h2>
+                <p class="slide-price">S/ 24.00</p>
                 <p class="slide-description">Tu presa favorita, ya sea pierna o pecho, acompañada de la sazón que nos caracteriza. La medida justa del sabor.</p>
-                <div class="slide-price">S/ 24.00</div>
             </div>
         </section>
-
-        <!-- CATEGORY: GRILL -->
-        <!-- Slide 4: Parrilla Sabor -->
-        <section class="menu-slide" id="parrilla">
+        <section class="menu-slide" id="parrilla" data-img="assets/platos/parrilla.webp" data-color="#240a1f" data-foco=".55,.5" style="--c:#240a1f;--t:#fff3d6">
+            <div class="slide-image"><img src="assets/platos/parrilla.webp" alt="Tabla de parrilla con carnes, choclo y papas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">04 / Grill</span>
-                <h2 class="slide-title">Parrilla<span>Sabor</span></h2>
+                <h2 class="slide-title">Parrilla Sabor</h2>
+                <p class="slide-price">S/ 85.00</p>
                 <p class="slide-description">Una selección premium de cortes: Bife de chorizo, anticuchos de corazón macerados y chuleta de cerdo seleccionada. El ahumado perfecto.</p>
-                <div class="dish-tag">✦ Recomendación del Chef: Término medio-tres cuartos con ají de la casa</div>
-                <div class="slide-price">S/ 85.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=90" alt="Parrilla Especial">
+                <p class="dish-tag">Recomendación del Chef: Término medio-tres cuartos con ají de la casa</p>
             </div>
         </section>
-
-        <!-- Slide 5: Anticuchos Premium -->
-        <section class="menu-slide" id="anticuchos">
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/anticuchos selectos.jpg" alt="Anticuchos">
-            </div>
+        <section class="menu-slide" id="anticuchos" data-img="assets/platos/anticuchos.webp" data-color="#ffb21a" data-foco=".5,.5" style="--c:#ffb21a;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/anticuchos.webp" alt="Anticuchos a la parrilla con choclo y papas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">05 / Grill</span>
-                <h2 class="slide-title">Anticuchos<span>Selectos</span></h2>
+                <h2 class="slide-title">Anticuchos selectos</h2>
+                <p class="slide-price">S/ 32.00</p>
                 <p class="slide-description">Tres palitos de corazón de res seleccionados, macerados en ají panca y especias ancestrales. Servidos con papas doradas y choclo tierno.</p>
-                <div class="slide-price">S/ 32.00</div>
             </div>
         </section>
-
-        <!-- Slide 6: Bife de Chorizo -->
-        <section class="menu-slide" id="bife">
+        <section class="menu-slide" id="bife" data-img="assets/platos/bife.webp" data-color="#ff4a1c" data-foco=".5,.6" style="--c:#ff4a1c;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/bife.webp" alt="Bife Chorizo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">06 / Grill</span>
-                <h2 class="slide-title">Bife<span>Chorizo</span></h2>
+                <h2 class="slide-title">Bife de chorizo</h2>
+                <p class="slide-price">S/ 65.00</p>
                 <p class="slide-description">Corte premium de 350g, asado a término de su elección. Una explosión de sabor y suavidad con el toque ahumado de nuestra brasa.</p>
-                <div class="dish-tag">✦ Maridaje sugerido: Copa de Malbec Reserva</div>
-                <div class="slide-price">S/ 65.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/bife chorizo.jpg" alt="Bife de Chorizo">
+                <p class="dish-tag">Maridaje sugerido: Copa de Malbec Reserva</p>
             </div>
         </section>
-
-        <!-- CATEGORY: SIDES -->
-        <!-- Slide 7: Papas Artesanas -->
-        <section class="menu-slide" id="papas">
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/papas fritas grandes.jpg" alt="Papas Fritas Grandes">
-            </div>
+        <section class="menu-slide" id="papas" data-img="assets/platos/papas.webp" data-color="#ffcf3f" data-foco=".5,.45" style="--c:#ffcf3f;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/papas.webp" alt="Papas Artesanas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">07 / Sides</span>
-                <h2 class="slide-title">Papas<span>Artesanas</span></h2>
+                <h2 class="slide-title">Papas artesanas</h2>
+                <p class="slide-price">S/ 15.00</p>
                 <p class="slide-description">Papas amarillas seleccionadas, cortadas a mano cada mañana y fritas en dos tiempos para lograr ese exterior crujiente y corazón suave.</p>
-                <div class="slide-price">S/ 15.00</div>
             </div>
         </section>
-
-        <!-- Slide 8: Ensalada Especial -->
-        <section class="menu-slide" id="ensalada">
+        <section class="menu-slide" id="ensalada" data-img="assets/platos/ensalada.webp" data-color="#c7e04b" data-foco=".5,.55" style="--c:#c7e04b;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/ensalada.webp" alt="Ensalada de lechuga, palta, tomate y zanahoria" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">08 / Sides</span>
-                <h2 class="slide-title">Ensalada<span>Brasa</span></h2>
+                <h2 class="slide-title">Ensalada Brasa</h2>
+                <p class="slide-price">S/ 18.00</p>
                 <p class="slide-description">Mix de lechugas orgánicas, palta madura, tomate cherry, hilos de zanahoria y nuestro aliño secreto de la casa. Frescura pura.</p>
-                <div class="slide-price">S/ 18.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=90" alt="Ensalada">
             </div>
         </section>
-
-        <!-- Slide 9: Arroz con Choclo -->
-        <section class="menu-slide" id="arroz">
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/arroz choclo.png" alt="Arroz con Choclo">
-            </div>
+        <section class="menu-slide" id="arroz" data-img="assets/platos/arroz.webp" data-color="#fff3d6" data-foco=".5,.5" style="--c:#fff3d6;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/arroz.webp" alt="Arroz Choclo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">09 / Sides</span>
-                <h2 class="slide-title">Arroz<span>Choclo</span></h2>
+                <h2 class="slide-title">Arroz con choclo</h2>
+                <p class="slide-price">S/ 12.00</p>
                 <p class="slide-description">Arroz graneado con granos de choclo tierno y un toque de mantequilla artesanal. El acompañante clásico y reconfortante.</p>
-                <div class="slide-price">S/ 12.00</div>
             </div>
         </section>
-
-        <!-- CATEGORY: DRINKS -->
-        <!-- Slide 10: Inca Gold -->
-        <section class="menu-slide" id="incagold">
+        <section class="menu-slide" id="incagold" data-img="" data-color="#240a1f" data-foco=".5,.5" style="--c:#240a1f;--t:#ffb21a">
+            <div class="slide-image"></div>
             <div class="slide-content">
-                <span class="slide-category">10 / Drinks</span>
-                <h2 class="slide-title">Inca<span>Gold</span></h2>
+                <h2 class="slide-title">Inca Gold</h2>
+                <p class="slide-price">S/ 10.00</p>
                 <p class="slide-description">El acompañante indiscutible. La bebida dorada que realza cada sabor de nuestra brasa. Fría, burbujeante, esencial.</p>
-                <div class="slide-price">S/ 10.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=90" alt="Inca Gold">
             </div>
         </section>
-
-        <!-- Slide 11: Chicha Morada -->
-        <section class="menu-slide" id="chicha">
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/chicha morada.jpg" alt="Chicha Morada">
-            </div>
+        <section class="menu-slide" id="chicha" data-img="assets/platos/chicha.webp" data-color="#f0468a" data-foco=".55,.5" style="--c:#f0468a;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/chicha.webp" alt="Chicha Morada" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">11 / Drinks</span>
-                <h2 class="slide-title">Chicha<span>Morada</span></h2>
+                <h2 class="slide-title">Chicha morada</h2>
+                <p class="slide-price">S/ 12.00</p>
                 <p class="slide-description">Elaborada artesanalmente con maíz morado, piña, membrillo y especias. El sabor de la tradición peruana en cada sorbo.</p>
-                <div class="slide-price">S/ 12.00</div>
             </div>
         </section>
-
-        <!-- Slide 12: Limonada Frozen -->
-        <section class="menu-slide" id="limonada">
+        <section class="menu-slide" id="limonada" data-img="assets/platos/limonada.webp" data-color="#c7e04b" data-foco=".55,.5" style="--c:#c7e04b;--t:#240a1f">
+            <div class="slide-image"><img src="assets/platos/limonada.webp" alt="Limonada Frozen" loading="lazy" decoding="async"></div>
             <div class="slide-content">
-                <span class="slide-category">12 / Drinks</span>
-                <h2 class="slide-title">Limonada<span>Frozen</span></h2>
+                <h2 class="slide-title">Limonada frozen</h2>
+                <p class="slide-price">S/ 14.00</p>
                 <p class="slide-description">Refrescante mezcla de limones seleccionados, granizada a la perfección con un toque de hierbabuena fresca. Ideal para el verano.</p>
-                <div class="slide-price">S/ 14.00</div>
-            </div>
-            <div class="slide-image">
-                <img loading="lazy" decoding="async" src="assets/Limonada frozen.jpg" alt="Limonada Frozen">
             </div>
         </section>
-        <!-- Slide final: llamada a reservar -->
-        <section class="menu-slide cta-slide" id="reservar">
-            <div class="cta-content">
-                <span class="slide-category">Tu mesa te espera</span>
-                <h2 class="slide-title">¿Se te antojó?<span>Reserva hoy</span></h2>
+        <section class="menu-slide cta-slide" id="reservar" data-img="assets/platos/local.webp" data-color="#240a1f" data-foco=".5,.4" style="--c:#240a1f;--t:#fff3d6">
+            <div class="slide-image"><img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa con el horno encendido" loading="lazy" decoding="async"></div>
+            <div class="slide-content">
+                <h2 class="slide-title">¿Se te antojó?</h2>
                 <p class="slide-description">Elige tu horario en segundos y llega directo a disfrutar. Te guardamos la mesa con 15 minutos de tolerancia.</p>
                 <div class="cta-actions">
-                    <a href="index.html#reservas" class="cta-btn">Reservar Mesa</a>
-                    <button type="button" class="cta-link" id="back-to-top">Volver al inicio de la carta ↑</button>
+                    <a href="index.html#reservas" class="btn-primary btn-grande">Reservar mesa</a>
+                    <button type="button" class="btn-borde btn-grande" id="back-to-top">Volver al inicio de la carta</button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
-    <!-- Navigation dots (se generan desde JS según los platos) -->
+    <!-- El pincho lateral se genera desde JS según los platos -->
     <nav class="magazine-nav" aria-label="Platos"></nav>
 
-    <!-- Botón flotante de reserva en móvil -->
-    <a href="index.html#reservas" class="floating-reserve">Reservar Mesa</a>
-
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/SplitText.min.js"></script>
+    <script src="js/fx/quemado.js"></script>
     <script src="js/menu.js"></script>
 </body>
 </html>

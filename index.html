@@ -3,135 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sabor a Brasa | El mejor Pollo a la Brasa Moderno</title>
-    <meta name="description" content="Disfruta del auténtico pollo a la brasa en un ambiente moderno y elegante. Reserva tu mesa hoy mismo.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <title>Sabor a Brasa | Pollo a la brasa en Miraflores</title>
+    <meta name="description" content="Pollo a la brasa marinado 24 horas y asado al carbón. Mira la carta y reserva tu mesa en línea.">
+    <meta name="theme-color" content="#240a1f">
+    <link rel="icon" href="assets/llama.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fuentes/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <script>
+        // Decide antes de pintar si hay animación completa o versión quieta
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');
+    </script>
 </head>
 <body>
-    <!-- Barra de Navegación -->
+    <a href="#reservas" class="skip-link">Ir a reservas</a>
     <header class="header">
-        <div class="container">
-            <a href="#inicio" class="logo">Sabor<span>Brasa</span></a>
-            <nav class="nav">
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="menu.html">Menú</a></li>
-                    <li><a href="#mi-reserva">Mi Reserva</a></li>
-                    <li><a href="#reservas" class="btn-primary">Reservar</a></li>
-                </ul>
-            </nav>
-            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+        <a href="#inicio" class="logo">Sabor a Brasa</a>
+        <nav class="nav" id="nav" aria-label="Principal">
+            <ul>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="menu.html">Carta</a></li>
+                <li><a href="#mi-reserva">Mi reserva</a></li>
+                <li><a href="#reservas" class="btn-primary">Reservar mesa</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="sonido" id="sonido" aria-pressed="false" aria-label="Sonido de la brasa" title="Sonido de la brasa">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 10 4 4m0-4-4 4"/></svg>
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </header>
 
     <main>
-        <!-- Sección Hero -->
-        <section id="inicio" class="hero">
-            <div class="hero-content container">
-                <h1>Tradición que se siente, <span>Sabor que trasciende.</span></h1>
-                <p>El pollo a la brasa más jugoso, preparado con técnicas modernas y la pasión de siempre.</p>
-                <div class="hero-actions">
-                    <a href="menu.html" class="btn-secondary">Ver Menú</a>
-                    <a href="#reservas" class="btn-primary">Reservar Mesa</a>
-                </div>
-            </div>
-            <div class="hero-overlay"></div>
-        </section>
+        <!-- Escena 1: el título arde, se consume y deja ver el proceso -->
+        <section class="escena" id="inicio">
+            <span class="ancla" id="nosotros"></span>
+            <div class="escena-fija">
+                <canvas class="lienzo" id="lienzo-proceso" aria-hidden="true"></canvas>
 
-        <!-- Sección Nosotros -->
-        <section id="nosotros" class="about section">
-            <div class="container grid">
-                <div class="about-image">
-                    <img src="assets/food image.png" alt="Nuestra Esencia - Sabor a Brasa" class="img-about" loading="lazy">
+                <div class="pasos">
+                    <article class="paso" style="--c:#f0468a">
+                        <img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa: el horno encendido con los pollos girando" width="1024" height="1126" loading="lazy">
+                        <div class="paso-texto">
+                            <h2>Aquí manda el horno</h2>
+                            <p>Combinamos la calidez de la tradición con un entorno sofisticado, para momentos especiales en familia o con amigos.</p>
+                        </div>
+                    </article>
+                    <article class="paso" style="--c:#ffb21a">
+                        <img src="assets/platos/pollo-entero.webp" alt="Pollo a la brasa entero con papas, ensalada y cremas" width="1000" height="706" loading="lazy">
+                        <div class="paso-texto">
+                            <h2><span class="cuenta" id="cuenta">24</span> horas marinando</h2>
+                            <p>El pollo descansa un día entero en nuestra receta secreta de especias peruanas.</p>
+                        </div>
+                    </article>
+                    <article class="paso" style="--c:#ff4a1c">
+                        <img src="assets/platos/medio-pollo.webp" alt="Medio pollo a la brasa recién servido" width="1500" height="1000" loading="lazy">
+                        <div class="paso-texto">
+                            <h2>Al carbón, hasta dorar</h2>
+                            <p>Sale del fuego con la piel crocante y la carne jugosa. De ahí, directo a tu mesa.</p>
+                        </div>
+                    </article>
                 </div>
-                <div class="about-text">
-                    <h2 class="section-title">Nuestra Esencia</h2>
-                    <p>En <strong>Sabor a Brasa</strong>, elevamos la experiencia del pollo a la brasa a un nuevo nivel. Seleccionamos cuidadosamente cada ingrediente para garantizar un sabor inigualable y una textura perfecta.</p>
-                    <p>Nuestra misión es combinar la calidez de la tradición con un entorno sofisticado, ideal para momentos especiales en familia o con amigos.</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- Sección Menú -->
-        <section id="menu" class="menu section bg-light">
-            <div class="container">
-                <h2 class="section-title text-center">Nuestra Propuesta</h2>
-                <p class="text-center mb-40">Descubre una selección de nuestros platos más emblemáticos, preparados con maestría y pasión.</p>
-
-                <div class="menu-grid">
-                    <article class="menu-item preview" data-category="pollos">
-                        <div class="item-img">
-                            <img src="assets/pollo a la brasa entero.jpg" alt="Pollo a la Brasa Entero" loading="lazy">
+                <div class="hero">
+                    <canvas class="lienzo" id="lienzo-fuego" aria-hidden="true"></canvas>
+                    <h1 class="titulo" id="titulo"><span>Sabor</span> <span>a Brasa</span></h1>
+                    <div class="hero-pie">
+                        <p>Tradición que se siente, sabor que trasciende.</p>
+                        <div class="hero-acciones">
+                            <a href="#reservas" class="btn-primary btn-grande">Reservar mesa</a>
+                            <a href="menu.html" class="btn-borde btn-grande">Ver la carta</a>
                         </div>
-                        <div class="item-content">
-                            <div class="item-info">
-                                <h3>Pollo a la Brasa</h3>
-                                <p>La especialidad que nos define, dorada y jugosa.</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="menu-item preview" data-category="parrillas">
-                        <div class="item-img">
-                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Parrilla Especial" loading="lazy">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-info">
-                                <h3>Cortes a la Parrilla</h3>
-                                <p>Selección premium de carnes al carbón.</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="menu-item preview" data-category="guarniciones">
-                        <div class="item-img">
-                            <img src="assets/papas fritas grandes.jpg" alt="Papas Fritas Grandes" loading="lazy">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-info">
-                                <h3>Acompañamientos</h3>
-                                <p>El complemento perfecto para cada bocado.</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="menu-item preview" data-category="bebidas">
-                        <div class="item-img">
-                            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bebidas" loading="lazy">
-                        </div>
-                        <div class="item-content">
-                            <div class="item-info">
-                                <h3>Bebidas</h3>
-                                <p>Refrescantes opciones para acompañar tu Brasa.</p>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <div class="text-center mt-50">
-                    <p class="mb-20">¿Buscas algo más? Explora nuestra carta completa y déjate sorprender.</p>
-                    <a href="menu.html" class="btn-primary">VER MENÚ</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección Reservas -->
-        <section id="reservas" class="reservations section">
-            <div class="container narrow">
-                <h2 class="section-title text-center">Reserva tu Experiencia</h2>
-                <p class="text-center mb-40">Elige día, zona y horario: te mostramos en tiempo real qué mesas siguen libres.</p>
+        <!-- Escena 2: los platos giran ensartados en el asador -->
+        <section class="asador" id="menu" aria-labelledby="asador-titulo">
+            <div class="asador-fijo">
+                <h2 class="asador-titulo" id="asador-titulo">Del asador a tu mesa</h2>
+                <div class="asador-ficha" aria-hidden="true">
+                    <p class="ficha-nombre" id="ficha-nombre">Pollo entero</p>
+                    <p class="ficha-desc" id="ficha-desc">La especialidad que nos define, dorada y jugosa.</p>
+                </div>
+                <div class="parrilla-3d">
+                    <span class="fierro" aria-hidden="true"></span>
+                    <div class="piezas" id="piezas">
+                    <a class="pieza" href="menu.html#pollo-entero" data-nombre="Pollo entero" data-precio="72.00" data-desc="La especialidad que nos define, dorada y jugosa." style="--c:#ff3b12;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/pollo-entero-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 72</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/pollo-entero-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Pollo entero</span>
+                        <span class="pieza-texto"><strong>Pollo entero</strong> <span>S/ 72.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#medio-pollo" data-nombre="Medio pollo" data-precio="38.00" data-desc="El equilibrio entre pecho y pierna." style="--c:#ffb21a;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/medio-pollo-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 38</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/medio-pollo-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Medio pollo</span>
+                        <span class="pieza-texto"><strong>Medio pollo</strong> <span>S/ 38.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#parrilla" data-nombre="Parrilla Sabor" data-precio="85.00" data-desc="Bife de chorizo, anticuchos de corazón y chuleta de cerdo." style="--c:#f0468a;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/parrilla-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 85</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/parrilla-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Parrilla Sabor</span>
+                        <span class="pieza-texto"><strong>Parrilla Sabor</strong> <span>S/ 85.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#anticuchos" data-nombre="Anticuchos selectos" data-precio="32.00" data-desc="Tres palitos macerados en ají panca, con papas doradas y choclo." style="--c:#ffb21a;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/anticuchos-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 32</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/anticuchos-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Anticuchos selectos</span>
+                        <span class="pieza-texto"><strong>Anticuchos selectos</strong> <span>S/ 32.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#bife" data-nombre="Bife de chorizo" data-precio="65.00" data-desc="Corte de 350 g, al término que elijas." style="--c:#ff3b12;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/bife-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 65</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/bife-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Bife de chorizo</span>
+                        <span class="pieza-texto"><strong>Bife de chorizo</strong> <span>S/ 65.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#papas" data-nombre="Papas artesanas" data-precio="15.00" data-desc="Papa amarilla cortada a mano cada mañana y frita en dos tiempos." style="--c:#c7e04b;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/papas-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 15</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/papas-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Papas artesanas</span>
+                        <span class="pieza-texto"><strong>Papas artesanas</strong> <span>S/ 15.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#chicha" data-nombre="Chicha morada" data-precio="12.00" data-desc="Maíz morado, piña, membrillo y especias." style="--c:#f0468a;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/chicha-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 12</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/chicha-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Chicha morada</span>
+                        <span class="pieza-texto"><strong>Chicha morada</strong> <span>S/ 12.00</span></span>
+                    </a>
+                    <a class="pieza" href="menu.html#limonada" data-nombre="Limonada frozen" data-precio="14.00" data-desc="Granizada, con un toque de hierbabuena fresca." style="--c:#c7e04b;--t:#240a1f">
+                        <span class="cara cara-foto"><img src="assets/platos/limonada-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-precio" aria-hidden="true">S/ 14</span>
+                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/limonada-720.webp" alt="" loading="lazy" width="720" height="720"></span>
+                        <span class="cara cara-nombre" aria-hidden="true">Limonada frozen</span>
+                        <span class="pieza-texto"><strong>Limonada frozen</strong> <span>S/ 14.00</span></span>
+                    </a>
+                    </div>
+                </div>
+                <canvas class="lienzo carbones" id="lienzo-carbones" aria-hidden="true"></canvas>
+                <a href="menu.html" class="btn-primary btn-grande asador-cta">Ver la carta completa</a>
+            </div>
+        </section>
 
+        <!-- Reservas -->
+        <section id="reservas" class="reservas" aria-labelledby="reservas-titulo">
+            <div class="borde-quemado" aria-hidden="true"></div>
+            <div class="container reservas-grid">
+                <div class="reservas-intro">
+                    <h2 id="reservas-titulo">Reserva tu mesa</h2>
+                    <p>Elige día, zona y hora. Te mostramos al momento qué mesas siguen libres.</p>
+                </div>
                 <form id="reservation-form" class="form" novalidate>
                     <fieldset class="form-block">
-                        <legend>Tus datos</legend>
+                        <legend>¿A nombre de quién?</legend>
                         <div class="form-group">
-                            <label for="name">Nombre Completo</label>
+                            <label for="name">Nombre completo</label>
                             <input type="text" id="name" name="name" placeholder="Ej. Juan Pérez" autocomplete="name" required>
                             <small class="field-error" data-error-for="name"></small>
                         </div>
@@ -150,31 +183,34 @@
                     </fieldset>
 
                     <fieldset class="form-block">
-                        <legend>Tu mesa</legend>
+                        <legend>¿Cuántos vienen y cuándo?</legend>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="guests">Número de Personas</label>
+                                <label for="guests">Personas</label>
                                 <select id="guests" name="guests" required>
                                     <option value="" disabled selected>Selecciona...</option>
                                 </select>
                                 <small class="field-error" data-error-for="guests"></small>
                             </div>
-                            <div class="form-group">
-                                <label for="zone">Zona de Preferencia</label>
-                                <select id="zone" name="zone" required></select>
-                                <small class="field-hint" id="zone-hint"></small>
-                                <small class="field-error" data-error-for="zone"></small>
-                            </div>
-                        </div>
                         <div class="form-group">
                             <label for="date">Fecha</label>
                             <input type="date" id="date" name="date" required>
                             <small class="field-error" data-error-for="date"></small>
                         </div>
+
+                        </div>
+                        <div class="form-group campo-zona">
+                            <label for="zone" id="zone-label">Zona</label>
+                            <select id="zone" name="zone" required></select>
+                            <div class="plano" id="plano" role="group" aria-labelledby="zone-label" hidden></div>
+                            <p class="leyenda-sillas">Cada punto es un asiento. Rosado: ocupado a esa hora. Amarillo: el tuyo.</p>
+                            <small class="field-hint" id="zone-hint"></small>
+                            <small class="field-error" data-error-for="zone"></small>
+                        </div>
                     </fieldset>
 
                     <fieldset class="form-block">
-                        <legend>Horario</legend>
+                        <legend>¿A qué hora?</legend>
                         <input type="hidden" id="time" name="time">
                         <div id="slot-grid" class="slot-grid" role="radiogroup" aria-label="Horarios disponibles">
                             <p class="slot-empty">Selecciona personas, zona y fecha para ver los horarios disponibles.</p>
@@ -188,9 +224,9 @@
                     </fieldset>
 
                     <fieldset class="form-block">
-                        <legend>Detalles</legend>
+                        <legend>Algo que debamos saber</legend>
                         <div class="form-group">
-                            <label for="occasion">Motivo de la Visita <span class="optional">(opcional)</span></label>
+                            <label for="occasion">Motivo de la visita <span class="optional">(opcional)</span></label>
                             <select id="occasion" name="occasion">
                                 <option value="Cena Casual" selected>Cena Casual / Degustación</option>
                                 <option value="Aniversario">Aniversario / Velada Romántica</option>
@@ -200,7 +236,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="message">Petición Especial o Alergias <span class="optional">(opcional)</span></label>
+                            <label for="message">Petición especial o alergias <span class="optional">(opcional)</span></label>
                             <textarea id="message" name="message" rows="3" maxlength="300" placeholder="Indícanos alguna restricción alimentaria, silla para bebé, decoración..."></textarea>
                         </div>
                         <label class="checkbox">
@@ -211,22 +247,38 @@
                     </fieldset>
 
                     <p class="form-general-error" id="form-general-error" role="alert"></p>
-                    <button type="submit" class="btn-primary full-width">Confirmar Reserva</button>
+                    <button type="submit" class="btn-primary btn-grande full-width">Confirmar reserva</button>
                     <p class="form-footnote">¿Grupo de más de 12 personas o evento privado? <a href="#" id="big-group-link">Escríbenos por WhatsApp</a>.</p>
                 </form>
+                <aside class="comanda-col" aria-label="Resumen de tu reserva">
+                    <div class="comanda" id="comanda">
+                        <p class="comanda-marca">Sabor a Brasa</p>
+                        <dl>
+                            <div><dt>Nombre</dt><dd data-c="name"></dd></div>
+                            <div><dt>Personas</dt><dd data-c="guests"></dd></div>
+                            <div><dt>Zona</dt><dd data-c="zone"></dd></div>
+                            <div><dt>Día</dt><dd data-c="date"></dd></div>
+                            <div><dt>Hora</dt><dd data-c="time"></dd></div>
+                            <div><dt>Motivo</dt><dd data-c="occasion"></dd></div>
+                        </dl>
+                        <p class="comanda-pie">Te guardamos la mesa 15 minutos.</p>
+                    </div>
+                </aside>
             </div>
         </section>
 
-        <!-- Sección Mi Reserva -->
-        <section id="mi-reserva" class="manage section bg-light">
-            <div class="container narrow">
-                <h2 class="section-title text-center">Gestiona tu Reserva</h2>
-                <p class="text-center mb-40">Consulta, cambia el horario o cancela con tu código de reserva y tu celular.</p>
-
+        <!-- Mi reserva -->
+        <section id="mi-reserva" class="gestion" aria-labelledby="gestion-titulo">
+            <div class="container gestion-grid">
+                <div>
+                    <h2 id="gestion-titulo">¿Ya reservaste?</h2>
+                    <p>Consulta, cambia el horario o cancela con tu código y tu celular.</p>
+                </div>
+                <div>
                 <form id="lookup-form" class="form lookup-form" novalidate>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="lookup-code">Código de Reserva</label>
+                            <label for="lookup-code">Código de reserva</label>
                             <input type="text" id="lookup-code" name="code" placeholder="SB-XXXXX" autocomplete="off" required>
                         </div>
                         <div class="form-group">
@@ -235,24 +287,23 @@
                         </div>
                     </div>
                     <p class="form-general-error" id="lookup-error" role="alert"></p>
-                    <button type="submit" class="btn-primary full-width">Buscar Reserva</button>
+                    <button type="submit" class="btn-primary full-width">Buscar reserva</button>
                 </form>
-
-                <div id="lookup-result" class="lookup-result" hidden></div>
+                <div id="lookup-result" class="lookup-result" aria-live="polite" hidden></div>
+                </div>
             </div>
         </section>
     </main>
 
     <!-- Modal de Confirmación de Reserva VIP -->
     <div id="reservation-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-card">
+        <div class="modal-card ticket">
             <button class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana">&times;</button>
-            <div class="modal-badge">Sabor a Brasa &bull; Solicitud Registrada</div>
-            <h3 class="modal-title" id="modal-title">Tu Mesa está <span>Apartada</span></h3>
+            <h3 class="modal-title" id="modal-title">Tu mesa está apartada</h3>
             <p class="modal-subtitle">Guarda tu código: lo necesitas para consultar, cambiar o cancelar tu reserva.</p>
 
             <div class="reservation-code">
-                <span class="summary-label">Código de Reserva</span>
+                <span class="summary-label">Código de reserva</span>
                 <strong id="summary-code">SB-XXXXX</strong>
                 <button type="button" class="copy-btn" id="copy-code-btn">Copiar</button>
             </div>
@@ -263,19 +314,19 @@
                     <span class="summary-value" id="summary-name"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">Experiencia</span>
+                    <span class="summary-label">Mesa</span>
                     <span class="summary-value" id="summary-guests"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">Fecha y Hora</span>
+                    <span class="summary-label">Fecha y hora</span>
                     <span class="summary-value" id="summary-datetime"></span>
                 </div>
                 <div class="summary-item">
-                    <span class="summary-label">Zona & Ocasión</span>
+                    <span class="summary-label">Zona y ocasión</span>
                     <span class="summary-value" id="summary-zone-occasion"></span>
                 </div>
                 <div class="summary-item full" id="summary-notes-container">
-                    <span class="summary-label">Nota Especial</span>
+                    <span class="summary-label">Nota</span>
                     <span class="summary-value" id="summary-notes"></span>
                 </div>
             </div>
@@ -286,7 +337,7 @@
 
             <div class="modal-actions">
                 <a href="#" id="modal-whatsapp-btn" target="_blank" rel="noopener noreferrer" class="btn-secondary-modal">
-                    Confirmar con la Hostess por WhatsApp
+                    Confirmar con la hostess por WhatsApp
                 </a>
                 <div class="modal-actions-row">
                     <button type="button" class="btn-ghost" id="modal-ics-btn">Agregar a mi calendario</button>
@@ -295,42 +346,40 @@
             </div>
         </div>
     </div>
-
-    <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container grid">
-            <div class="footer-brand">
-                <a href="#" class="logo">Sabor<span>Brasa</span></a>
-                <p>La excelencia en pollo a la brasa desde 2026.</p>
-            </div>
-            <div class="footer-info">
-                <h4>Ubícanos</h4>
+        <div class="container footer-grid">
+            <div>
+                <h3>Ubícanos</h3>
                 <p>Av. Principal 123, Miraflores, Lima</p>
-                <p>Teléfono: (01) 456-7890</p>
+                <p><a href="tel:+5114567890">(01) 456-7890</a></p>
             </div>
-            <div class="footer-hours">
-                <h4>Horario</h4>
-                <p>Lunes - Domingo: 12:00 PM - 11:00 PM</p>
-                <p class="footer-small">Último turno de reserva: 9:30 PM</p>
+            <div>
+                <h3>Horario</h3>
+                <p>Lunes a domingo, de 12:00 p.&nbsp;m. a 11:00 p.&nbsp;m.</p>
+                <p>Último turno de reserva: 9:30 p.&nbsp;m.</p>
             </div>
-            <div class="footer-social">
-                <h4>Síguenos</h4>
-                <div class="social-links">
-                    <a href="#">FB</a>
-                    <a href="#">IG</a>
-                    <a href="#">TW</a>
-                </div>
+            <div>
+                <h3>Síguenos</h3>
+                <ul class="redes"><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">Twitter</a></li></ul>
             </div>
         </div>
-        <div class="footer-bottom text-center">
-            <p>&copy; 2026 Sabor a Brasa. Todos los derechos reservados. &middot; <a href="admin.html" class="staff-link">Acceso personal</a></p>
+        <p class="footer-marca" aria-hidden="true">Sabor a Brasa</p>
+        <div class="container footer-legal">
+            <p>&copy; 2026 Sabor a Brasa. Todos los derechos reservados.</p>
+            <a href="admin.html">Acceso del personal</a>
         </div>
     </footer>
 
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/SplitText.min.js"></script>
+    <script src="js/fx/fuego.js"></script>
+    <script src="js/fx/quemado.js"></script>
+    <script src="js/fx/crepitar.js"></script>
     <script src="js/reservas-store.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/inicio.js"></script>
 </body>
 </html>
