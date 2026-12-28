@@ -31,42 +31,42 @@
     </header>
 
     <main>
-        <!-- Portada: la foto se abre a pantalla completa al bajar -->
-        <section class="portada" id="inicio">
-            <div class="portada-fija">
-                <div class="portada-foto">
-                    <picture>
-                        <source media="(max-width: 860px)" srcset="assets/escenas/portada-movil.webp">
-                        <img src="assets/escenas/portada.webp" alt="Pollo dorado recién salido del fuego, sobre madera oscura" width="2000" height="1636" fetchpriority="high">
-                    </picture>
+        <!-- Portada: la sartén gira sobre el nombre y acompaña hasta "Nosotros" -->
+        <section class="mesa" id="inicio">
+            <span class="ancla" id="nosotros"></span>
+            <div class="mesa-fija">
+                <div class="mesa-luz" aria-hidden="true"></div>
+                <h1 class="marca-gigante" aria-label="Sabor a Brasa"><span aria-hidden="true">Sabor</span> <span aria-hidden="true">a Brasa</span></h1>
+                <div class="sarten" id="sarten">
+                    <div class="sarten-sombra" aria-hidden="true"></div>
+                    <img src="assets/recortes/sarten.webp" alt="Pollo a la brasa dorado en una sartén de hierro" width="1318" height="1320" fetchpriority="high">
                 </div>
-                <canvas class="chispas" id="chispas" aria-hidden="true"></canvas>
-                <div class="portada-texto">
-                    <h1>Tradición que se siente, sabor que trasciende</h1>
-                    <div class="portada-pie">
-                        <p>Pollo a la brasa marinado 24 horas y asado al carbón, en Miraflores.</p>
-                        <div class="acciones">
-                            <a href="#reservas" class="btn-primary btn-grande">Reservar mesa</a>
-                            <a href="menu.html" class="btn-borde btn-grande">Ver la carta</a>
-                        </div>
+                <canvas class="capa" id="humo" aria-hidden="true"></canvas>
+                <canvas class="capa" id="chispas" aria-hidden="true"></canvas>
+                <img class="hoja hoja-1" src="assets/recortes/perejil.webp" alt="" width="180" height="224">
+                <img class="hoja hoja-2" src="assets/recortes/perejil.webp" alt="" width="180" height="224">
+                <img class="hoja hoja-3" src="assets/recortes/perejil.webp" alt="" width="180" height="224">
+                <div class="mesa-izq">
+                    <p class="lema">Tradición que se siente, sabor que trasciende.</p>
+                    <div class="acciones">
+                        <a href="#reservas" class="btn-primary btn-grande">Reservar mesa</a>
+                        <a href="menu.html" class="btn-borde btn-grande">Ver la carta</a>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Nosotros -->
-        <section class="nosotros" id="nosotros">
-            <div class="container nosotros-grid">
+                <div class="mesa-der">
+                    <p class="estado" id="estado">Abierto todos los días</p>
+                    <p>Lunes a domingo<br>12:00 p.&nbsp;m. a 11:00 p.&nbsp;m.<br>Av. Principal 123, Miraflores</p>
+                </div>
                 <p class="manifiesto">Combinamos la calidez de la tradición con un entorno sofisticado, para momentos especiales en familia o con amigos.</p>
-                <figure class="revela nosotros-foto"><img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa: el horno encendido con los pollos girando" width="1024" height="1126" loading="lazy"></figure>
             </div>
         </section>
 
-        <!-- Proceso: tres fotos que se descubren una sobre otra -->
+        <!-- Proceso: las letras "24 horas" son una ventana que se abre -->
         <section class="proceso" aria-label="Cómo lo preparamos">
             <div class="proceso-fijo">
                 <article class="paso">
                     <div class="paso-foto"><img src="assets/escenas/especias.webp" alt="Cucharas con especias molidas sobre fondo negro" loading="lazy"></div>
+                    <div class="ventana" aria-hidden="true"><span>24 horas</span></div>
                     <div class="paso-texto"><h2>24 horas marinando</h2><p>El pollo descansa un día entero en nuestra receta secreta de especias peruanas.</p></div>
                 </article>
                 <article class="paso">
@@ -74,54 +74,82 @@
                     <div class="paso-texto"><h2>Al carbón, sin apuro</h2><p>Fuego vivo y paciencia, hasta que la piel queda crocante y la carne jugosa.</p></div>
                 </article>
                 <article class="paso">
-                    <div class="paso-foto"><img src="assets/platos/medio-pollo.webp" alt="Medio pollo a la brasa recién servido" loading="lazy"></div>
+                    <div class="paso-foto"><img src="assets/platos/cuarto-pollo.webp" alt="Cuarto de pollo a la brasa con papas fritas, ensalada y cremas" loading="lazy"></div>
                     <div class="paso-texto"><h2>Directo a tu mesa</h2><p>Con papas doradas, ensalada fresca y las cremas de la casa.</p></div>
                 </article>
             </div>
         </section>
 
-        <!-- Platos: recorrido horizontal -->
+        <!-- Platos: láminas en horizontal. Para agregar una, copia un <a class="lamina ..."> -->
         <section class="platos" id="menu" aria-labelledby="platos-titulo">
             <div class="platos-fijo">
                 <div class="platos-pista">
-                    <div class="platos-intro">
+                    <div class="lamina lamina-intro">
                         <h2 id="platos-titulo">Lo que sale de la brasa</h2>
-                        <a href="menu.html" class="btn-borde btn-grande">Ver la carta completa</a>
+                        <p>Ocho favoritos de la casa. El resto te espera en la carta.</p>
                     </div>
-                    <a class="plato alto" href="menu.html#pollo-entero">
-                        <span class="plato-marco"><img src="assets/platos/pollo-entero.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Pollo entero</strong><span class="precio">S/ 72.00</span><small>Marinado 24 horas y asado al carbón.</small></span>
+                    <a class="lamina lamina-foto grande" href="menu.html#medio-pollo">
+                        <span class="lamina-marco"><img src="assets/platos/medio-pollo.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Medio pollo</strong><span class="lamina-datos"><span class="precio">S/ 38.00</span> El equilibrio entre pecho y pierna.</span></span>
                     </a>
-                    <a class="plato " href="menu.html#medio-pollo">
-                        <span class="plato-marco"><img src="assets/platos/medio-pollo.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Medio pollo</strong><span class="precio">S/ 38.00</span><small>El equilibrio entre pecho y pierna.</small></span>
+                    <a class="lamina lamina-recorte c-ambar" href="menu.html#papas">
+                        <span class="lamina-objeto"><img src="assets/recortes/papas.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Papas artesanas</strong><span class="lamina-datos"><span class="precio">S/ 15.00</span> Papa amarilla cortada a mano.</span></span>
                     </a>
-                    <a class="plato ancho" href="menu.html#parrilla">
-                        <span class="plato-marco"><img src="assets/platos/parrilla.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Parrilla Sabor</strong><span class="precio">S/ 85.00</span><small>Bife de chorizo, anticuchos y chuleta de cerdo.</small></span>
+                    <a class="lamina lamina-foto alta" href="menu.html#anticuchos">
+                        <span class="lamina-marco"><img src="assets/platos/anticuchos.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Anticuchos selectos</strong><span class="lamina-datos"><span class="precio">S/ 32.00</span> Macerados en ají panca.</span></span>
                     </a>
-                    <a class="plato alto" href="menu.html#anticuchos">
-                        <span class="plato-marco"><img src="assets/platos/anticuchos.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Anticuchos selectos</strong><span class="precio">S/ 32.00</span><small>Macerados en ají panca, con papas y choclo.</small></span>
+                    <a class="lamina lamina-recorte c-ciruela" href="menu.html#chicha">
+                        <span class="lamina-objeto"><img src="assets/recortes/chicha.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Chicha morada</strong><span class="lamina-datos"><span class="precio">S/ 12.00</span> Maíz morado, piña y membrillo.</span></span>
                     </a>
-                    <a class="plato " href="menu.html#bife">
-                        <span class="plato-marco"><img src="assets/platos/bife.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Bife de chorizo</strong><span class="precio">S/ 65.00</span><small>Corte de 350 g, al término que elijas.</small></span>
+                    <a class="lamina lamina-foto grande" href="menu.html#parrilla">
+                        <span class="lamina-marco"><img src="assets/platos/parrilla.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Parrilla Sabor</strong><span class="lamina-datos"><span class="precio">S/ 85.00</span> Bife, anticuchos y chuleta de cerdo.</span></span>
                     </a>
-                    <a class="plato ancho" href="menu.html#papas">
-                        <span class="plato-marco"><img src="assets/platos/papas.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Papas artesanas</strong><span class="precio">S/ 15.00</span><small>Papa amarilla cortada a mano cada mañana.</small></span>
+                    <a class="lamina lamina-recorte c-oliva plano" href="menu.html#ensalada">
+                        <span class="lamina-objeto"><img src="assets/recortes/ensalada.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Ensalada Brasa</strong><span class="lamina-datos"><span class="precio">S/ 18.00</span> Palta, tomate cherry y zanahoria.</span></span>
                     </a>
-                    <a class="plato alto" href="menu.html#chicha">
-                        <span class="plato-marco"><img src="assets/platos/chicha.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Chicha morada</strong><span class="precio">S/ 12.00</span><small>Maíz morado, piña, membrillo y especias.</small></span>
+                    <a class="lamina lamina-foto grande" href="menu.html#bife">
+                        <span class="lamina-marco"><img src="assets/platos/bife.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Bife de chorizo</strong><span class="lamina-datos"><span class="precio">S/ 65.00</span> 350 g, al término que elijas.</span></span>
                     </a>
-                    <a class="plato " href="menu.html#limonada">
-                        <span class="plato-marco"><img src="assets/platos/limonada.webp" alt="" loading="lazy"></span>
-                        <span class="plato-pie"><strong>Limonada frozen</strong><span class="precio">S/ 14.00</span><small>Granizada, con hierbabuena fresca.</small></span>
+                    <a class="lamina lamina-recorte c-brasa vaso" href="menu.html#limonada">
+                        <span class="lamina-objeto"><img src="assets/recortes/limonada.webp" alt="" loading="lazy"></span>
+                        <span class="lamina-pie"><strong>Limonada frozen</strong><span class="lamina-datos"><span class="precio">S/ 14.00</span> Con hierbabuena fresca.</span></span>
                     </a>
+                    <a class="lamina lamina-final" href="menu.html"><span>Ver la carta completa</span></a>
                 </div>
             </div>
+        </section>
+
+        <!-- Ambientes: se despliegan y llevan a reservar esa zona -->
+        <section class="ambientes" aria-labelledby="ambientes-titulo">
+            <div class="container ambientes-cab">
+                <h2 id="ambientes-titulo">Elige tu rincón</h2>
+                <figure class="letrero"><img src="assets/platos/local.webp" alt="Letrero luminoso de Sabor a Brasa sobre el horno encendido" loading="lazy" width="1024" height="1126"></figure>
+            </div>
+            <div class="ambientes-fila" id="ambientes">
+                <button type="button" class="ambiente activo" data-zona="0" aria-expanded="true">
+                    <img src="assets/escenas/zona-salon.webp" alt="" loading="lazy" width="1400" height="1600">
+                    <span class="ambiente-texto"><strong>Salón Principal</strong><span>60 asientos.</span></span>
+                </button>
+                <button type="button" class="ambiente" data-zona="1" aria-expanded="false">
+                    <img src="assets/escenas/zona-terraza.webp" alt="" loading="lazy" width="1400" height="1600">
+                    <span class="ambiente-texto"><strong>Terraza Exclusiva</strong><span>30 asientos al aire libre.</span></span>
+                </button>
+                <button type="button" class="ambiente" data-zona="2" aria-expanded="false">
+                    <img src="assets/escenas/zona-barra.webp" alt="" loading="lazy" width="1400" height="1600">
+                    <span class="ambiente-texto"><strong>Barra & Lounge</strong><span>12 asientos, grupos de hasta 4.</span></span>
+                </button>
+                <button type="button" class="ambiente" data-zona="3" aria-expanded="false">
+                    <img src="assets/escenas/zona-vip.webp" alt="" loading="lazy" width="1400" height="1600">
+                    <span class="ambiente-texto"><strong>Espacio Privado VIP</strong><span>20 asientos para grupos desde 6 personas.</span></span>
+                </button>
+            </div>
+            <div class="container ambientes-pie"><p id="ambiente-nota" aria-live="polite">Salón Principal</p><a href="#reservas" class="btn-primary btn-grande" id="ambiente-reservar">Reservar en esta zona</a></div>
         </section>
 
         <!-- Reservas -->
@@ -222,6 +250,7 @@
                 </form>
                 <aside class="comanda-col" aria-label="Resumen de tu reserva">
                     <div class="comanda" id="comanda">
+                        <div class="comanda-fotos" id="comanda-fotos" aria-hidden="true"></div>
                         <p class="comanda-marca">Sabor a Brasa</p>
                         <dl>
                             <div><dt>Nombre</dt><dd data-c="name"></dd></div>
@@ -319,6 +348,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <footer class="footer">
+        <img class="footer-fondo" src="assets/escenas/carbon.webp" alt="" loading="lazy">
         <div class="container footer-grid">
             <div>
                 <h3>Ubícanos</h3>
@@ -348,6 +378,7 @@
     <script src="js/vendor/lenis.min.js"></script>
     <script src="js/reservas-store.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/humo.js"></script>
     <script src="js/inicio.js"></script>
 </body>
 </html>

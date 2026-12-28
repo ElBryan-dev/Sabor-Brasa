@@ -9,6 +9,15 @@
 
     let current = 0, alCambiar = null;
 
+    // Cada foto se monta en su escena: recorte sobre color o foto a sangre
+    slides.forEach(s => {
+        const caja = s.querySelector('.slide-image'), im = caja.querySelector('img'), e = document.createElement('div');
+        const rec = s.classList.contains('recorte'), forma = /sarten|ensalada/.test(im.src) ? 'redondo' : /inca|limonada/.test(im.src) ? 'alto' : '';
+        e.className = `escena ${rec ? 'objetual ' + forma + ' ' + [...s.classList].find(c => c.startsWith('c-')) : 'foto'}`;
+        if (rec) { const o = document.createElement('div'); o.className = 'objeto'; const v = document.createElement('div'); v.className = 'vuelo'; v.append(im); o.append(v); e.append(o); } else e.append(im);
+        caja.append(e);
+    });
+
     // Índice de inicio de cada categoría (según el slide al que apunta cada pill)
     const pillStarts = pills.map(p => slides.findIndex(s => s.id === p.dataset.target));
     const ctaIndex = slides.findIndex(s => s.classList.contains('cta-slide'));
@@ -22,6 +31,8 @@
         dot.className = 'dot';
         dot.setAttribute('aria-label', label);
         dot.dataset.label = label;
+        const mini = slide.querySelector('.slide-image img').cloneNode(); mini.alt = ''; mini.loading = 'lazy'; mini.removeAttribute('fetchpriority'); dot.append(mini);
+        const campo = [...slide.classList].find(c => c.startsWith('c-')); if (campo) dot.classList.add(campo, 'con-recorte');
         dot.addEventListener('click', () => goTo(i));
         nav.appendChild(dot);
         return dot;
@@ -34,6 +45,7 @@
 
     function setActive(i) {
         current = i;
+        document.body.classList.toggle('claro', slides[i].classList.contains('c-ambar'));
         slides.forEach((s, j) => s.classList.toggle('in-view', j === i));
         dots.forEach((d, j) => {
             d.classList.toggle('active', j === i);
@@ -53,7 +65,8 @@
         alCambiar?.(i);
 
         // En móvil, mantener visible la categoría activa en la barra
-        if (activePill !== -1 && pills[activePill].scrollIntoView && window.innerWidth < 768) {
+        if (window.innerWidth < 861) { const d = dots[i]; nav.scrollTo({ left: d.offsetLeft - nav.clientWidth / 2 + d.offsetWidth / 2, behavior: quieto ? 'auto' : 'smooth' }); }
+        if (activePill !== -1 && window.innerWidth < 768) {
             pills[activePill].scrollIntoView({ block: 'nearest', inline: 'center' });
         }
     }
@@ -98,31 +111,40 @@
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (slides.includes(destino)) destino.scrollIntoView({ behavior: 'instant' });
 
-    // ---- Transición: la foto nueva cubre a la anterior como un telón ----
+    // ---- Transición: el campo nuevo cubre al anterior y el plato entra rodando ----
     if (quieto || !window.gsap || !window.SplitText) return;
-    const raiz = document.documentElement, escenario = document.getElementById('escenario');
-    const fotos = slides.map(s => {
-        const d = document.createElement('div'), im = s.querySelector('.slide-image img').cloneNode();
-        im.alt = ''; im.loading = 'eager'; d.append(im); escenario.append(d);
-        return { d, im };
+    const escenario = document.getElementById('escenario');
+    const escenas = slides.map(s => {
+        const e = s.querySelector('.escena').cloneNode(true), im = e.querySelector('img'); im.alt = ''; im.loading = 'eager';
+        escenario.append(e);
+        return { e, im, obj: e.querySelector('.vuelo'), redondo: e.classList.contains('redondo') };
     });
-    raiz.classList.add('fx');
+    document.documentElement.classList.add('fx');
     let visto = -1, capa = 1; const partidos = [];
     function muestra(i) {
         if (i === visto) return;
-        const baja = i > visto, antes = fotos[visto], { d, im } = fotos[i];
-        gsap.killTweensOf([d, im]);
-        gsap.set(d, { visibility: 'visible', zIndex: ++capa });
-        gsap.fromTo(d, { clipPath: baja ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.15, ease: 'expo.inOut', onComplete: () => fotos.forEach((f, j) => { if (j !== visto && f.d !== d) gsap.set(f.d, { visibility: 'hidden' }); }) });
-        gsap.fromTo(im, { scale: 1.35, yPercent: baja ? 18 : -18 }, { scale: 1.04, yPercent: 0, duration: 1.5, ease: 'expo.inOut' });
-        gsap.to(im, { scale: 1.12, duration: 14, delay: 1.5, ease: 'none' }); // acercamiento lento mientras se lee
-        if (antes) { gsap.killTweensOf(antes.im); gsap.to(antes.im, { yPercent: baja ? -14 : 14, duration: 1.15, ease: 'expo.inOut' }); }
+        const dir = i > visto ? 1 : -1, antes = escenas[visto], { e, im, obj, redondo } = escenas[i];
+        gsap.killTweensOf([e, im, obj]);
+        gsap.set(e, { visibility: 'visible', zIndex: ++capa, yPercent: 0 });
+        gsap.fromTo(e, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', onComplete: () => escenas.forEach((x, j) => { if (j !== visto && x.e !== e) gsap.set(x.e, { visibility: 'hidden' }); }) });
+        if (obj) {
+            gsap.fromTo(obj, { yPercent: 85 * dir, scale: .8 }, { yPercent: 0, scale: 1, duration: 1.6, delay: .15, ease: 'expo.out' });
+            gsap.fromTo(im, { rotation: redondo ? -170 * dir : 16 * dir }, { rotation: 0, duration: redondo ? 2 : 1.7, delay: .15, ease: 'expo.out' });
+            if (redondo) gsap.to(im, { rotation: 360, duration: 220, delay: 2.15, ease: 'none', repeat: -1 });
+            else gsap.to(im, { y: -14, duration: 2.8, delay: 1.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        } else {
+            gsap.fromTo(im, { scale: 1.35, yPercent: 16 * dir }, { scale: 1.03, yPercent: 0, duration: 1.5, ease: 'expo.inOut' });
+            gsap.to(im, { scale: 1.12, duration: 14, delay: 1.5, ease: 'none' }); // acercamiento lento mientras se lee
+        }
+        if (antes) gsap.to(antes.e, { yPercent: -14 * dir, duration: 1.1, ease: 'expo.inOut' });
         visto = i;
         const t = slides[i].querySelector('.slide-title'), resto = [...slides[i].querySelector('.slide-content').children].filter(x => x !== t);
         partidos[i]?.revert();
-        partidos[i] = new SplitText(t, { type: 'lines', mask: 'lines' });
-        gsap.fromTo(partidos[i].lines, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .1, delay: .25, ease: 'expo.out' });
-        gsap.fromTo(resto, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .08, delay: .45, ease: 'power3.out', overwrite: true });
+        partidos[i] = new SplitText(t, { type: 'lines,chars', mask: 'lines', linesClass: 'renglon' });
+        gsap.fromTo(partidos[i].chars, { yPercent: 115 * dir }, { yPercent: 0, duration: 1.1, stagger: .022, delay: .3, ease: 'expo.out' });
+        gsap.fromTo(resto, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .08, delay: .6, ease: 'power3.out', overwrite: true });
     }
+    // los objetos siguen apenas al puntero
+    addEventListener('pointermove', ev => { const o = escenas[visto]?.obj; if (o && ev.pointerType === 'mouse') gsap.to(o, { x: (ev.clientX / innerWidth - .5) * -34, duration: 1.4, ease: 'power3.out', overwrite: 'auto' }); }, { passive: true });
     document.fonts.ready.then(() => { alCambiar = muestra; muestra(current); });
 })();

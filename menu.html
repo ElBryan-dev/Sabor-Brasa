@@ -28,8 +28,8 @@
 
     <!-- Para agregar un plato: copia una <section>, cambia id, foto y textos -->
     <main class="magazine-container" tabindex="-1">
-        <section class="menu-slide" id="pollo-entero">
-            <div class="slide-image"><img src="assets/platos/pollo-entero.webp" alt="Pollo Entero" fetchpriority="high"></div>
+        <section class="menu-slide recorte c-brasa" id="pollo-entero">
+            <div class="slide-image"><img src="assets/recortes/sarten.webp" alt="Pollo Entero" fetchpriority="high"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Pollo entero</h2>
                 <p class="slide-price">S/ 72.00</p>
@@ -79,16 +79,16 @@
                 <p class="dish-tag">Maridaje sugerido: Copa de Malbec Reserva</p>
             </div>
         </section>
-        <section class="menu-slide" id="papas">
-            <div class="slide-image"><img src="assets/platos/papas.webp" alt="Papas Artesanas" loading="lazy" decoding="async"></div>
+        <section class="menu-slide recorte c-ambar" id="papas">
+            <div class="slide-image"><img src="assets/recortes/papas.webp" alt="Papas Artesanas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Papas artesanas</h2>
                 <p class="slide-price">S/ 15.00</p>
                 <p class="slide-description">Papas amarillas seleccionadas, cortadas a mano cada mañana y fritas en dos tiempos para lograr ese exterior crujiente y corazón suave.</p>
             </div>
         </section>
-        <section class="menu-slide" id="ensalada">
-            <div class="slide-image"><img src="assets/platos/ensalada.webp" alt="Ensalada de lechuga, palta, tomate y zanahoria" loading="lazy" decoding="async"></div>
+        <section class="menu-slide recorte c-oliva" id="ensalada">
+            <div class="slide-image"><img src="assets/recortes/ensalada.webp" alt="Ensalada de lechuga, palta, tomate y zanahoria" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Ensalada Brasa</h2>
                 <p class="slide-price">S/ 18.00</p>
@@ -103,24 +103,24 @@
                 <p class="slide-description">Arroz graneado con granos de choclo tierno y un toque de mantequilla artesanal. El acompañante clásico y reconfortante.</p>
             </div>
         </section>
-        <section class="menu-slide" id="incagold">
-            <div class="slide-image"><img src="assets/escenas/dorada.webp" alt="Bebida dorada con hielo" loading="lazy" decoding="async"></div>
+        <section class="menu-slide recorte c-dorado" id="incagold">
+            <div class="slide-image"><img src="assets/recortes/inca.webp" alt="Bebida dorada con hielo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Inca Gold</h2>
                 <p class="slide-price">S/ 10.00</p>
                 <p class="slide-description">El acompañante indiscutible. La bebida dorada que realza cada sabor de nuestra brasa. Fría, burbujeante, esencial.</p>
             </div>
         </section>
-        <section class="menu-slide" id="chicha">
-            <div class="slide-image"><img src="assets/platos/chicha.webp" alt="Chicha Morada" loading="lazy" decoding="async"></div>
+        <section class="menu-slide recorte c-ciruela" id="chicha">
+            <div class="slide-image"><img src="assets/recortes/chicha.webp" alt="Chicha Morada" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Chicha morada</h2>
                 <p class="slide-price">S/ 12.00</p>
                 <p class="slide-description">Elaborada artesanalmente con maíz morado, piña, membrillo y especias. El sabor de la tradición peruana en cada sorbo.</p>
             </div>
         </section>
-        <section class="menu-slide" id="limonada">
-            <div class="slide-image"><img src="assets/platos/limonada.webp" alt="Limonada Frozen" loading="lazy" decoding="async"></div>
+        <section class="menu-slide recorte c-bosque" id="limonada">
+            <div class="slide-image"><img src="assets/recortes/limonada.webp" alt="Limonada Frozen" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Limonada frozen</h2>
                 <p class="slide-price">S/ 14.00</p>
@@ -140,7 +140,7 @@
         </section>
     </main>
 
-    <!-- El índice lateral se genera desde JS según los platos -->
+    <!-- La tira de miniaturas se genera desde JS según los platos -->
     <nav class="magazine-nav" aria-label="Platos"></nav>
 
     <script src="js/vendor/gsap.min.js"></script>
