@@ -1,14 +1,14 @@
 # Sabor a Brasa
 
-Sitio de una pollería limeña donde el título arde de verdad, las fotos se queman para dar paso a la siguiente y los platos giran ensartados en un asador. Incluye carta, reservas con disponibilidad por horario y panel para el personal.
+Sitio de una pollería en Miraflores: carta a pantalla completa, reservas en línea con disponibilidad por horario y panel para el personal.
 
-![Portada: el nombre del restaurante en llamas](docs/portada.webp)
+![Portada: pollo dorado sobre madera oscura junto al titular](docs/portada.webp)
 
-| El asador | La carta, a medio quemar |
+| Los platos | La carta |
 |---|---|
-| ![Platos girando en un fierro sobre carbones](docs/asador.webp) | ![Transición de papel quemado entre dos platos](docs/carta.webp) |
+| ![Recorrido horizontal de platos con precio](docs/platos.webp) | ![Un plato por pantalla, foto a un lado y detalle al otro](docs/carta.webp) |
 
-HTML, CSS y JavaScript sin compilación. Todo se sirve desde el propio repositorio: fuentes, fotos y librerías.
+HTML, CSS y JavaScript sin compilación. Fuentes, fotos y librerías se sirven desde el propio repositorio.
 
 ## Ejecutar
 
@@ -16,42 +16,34 @@ HTML, CSS y JavaScript sin compilación. Todo se sirve desde el propio repositor
 python3 -m http.server 8000
 ```
 
-Luego abre `http://localhost:8000`. Si abres `index.html` con doble clic también funciona, pero sin fuego ni quemado: el navegador no deja usar fotos locales en WebGL.
+Luego abre `http://localhost:8000`.
 
 ## Páginas
 
 | Archivo | Para quién | Qué hace |
 |---|---|---|
 | `index.html` | Clientes | Portada, platos, reserva de mesa y **Mi reserva** (consultar, cambiar horario o cancelar con código y celular). |
-| `menu.html` | Clientes | Carta a pantalla completa. Se navega con scroll, flechas, categorías o el pincho lateral. `menu.html#bife` abre directo ese plato. |
+| `menu.html` | Clientes | Carta a pantalla completa. Se navega con scroll, flechas, categorías o el índice lateral. `menu.html#bife` abre directo ese plato. |
 | `admin.html` | Personal | Reservas por día, ocupación por zona, cambios de estado, reservas telefónicas y exportación a CSV. PIN de demo: `1234`. |
 
 ## Cómo está hecho
 
-| Pieza | Archivo | Idea |
-|---|---|---|
-| Fuego | `js/fx/fuego.js` | Simulación de fluidos en WebGL2. Las letras son el combustible y el puntero mueve el aire. |
-| Quemado | `js/fx/quemado.js` | Shader que consume una escena (color y foto) y descubre la siguiente. La gaseosa dorada también es un shader. |
-| Crepitar | `js/fx/crepitar.js` | Sonido de brasa sintetizado con WebAudio. Apagado hasta que el visitante lo activa. |
-| Asador | `js/inicio.js` | Prismas en CSS 3D que giran con el scroll. |
-| Plano de zonas | `js/inicio.js` | Cada punto es un asiento: se ven los ocupados y los tuyos según día y hora. |
+| Escena | Qué pasa |
+|---|---|
+| Portada | La foto se abre como un telón y ocupa toda la pantalla al bajar, con chispas de brasa flotando. |
+| Nosotros | Las palabras se encienden a medida que se leen. |
+| Preparación | Tres fotos que se cubren una a otra: marinado, carbón y mesa. |
+| Platos | El scroll recorre los platos en horizontal; en celular se deslizan con el dedo. |
+| Reservas | Zonas con foto y asientos libres según día y hora, y resumen que se llena en vivo. |
 
-**Rendimiento.** Cada efecto se detiene cuando sale de pantalla o cambias de pestaña, y baja su resolución si el equipo no llega a unos 30 cuadros por segundo.
+Las animaciones están en `js/inicio.js` y `js/menu.js`. Con «reducir movimiento» activado el sitio muestra el mismo contenido sin animación. Todo se puede usar con teclado.
 
-**Accesibilidad.** Con «reducir movimiento» activado, o sin WebGL2, el sitio muestra una versión quieta con el mismo contenido. Todo se puede usar con teclado.
-
-### Paleta y letras
-
-| Morada | Ají | Brasa | Rosado chicha | Huacatay | Crema |
-|---|---|---|---|---|---|
-| `#240a1f` | `#ffb21a` | `#ff4a1c` | `#f0468a` | `#c7e04b` | `#fff3d6` |
-
-Los colores salen de la cocina peruana y de los carteles chicha. Títulos en Ranchers y textos en Familjen Grotesk. Las variables están al inicio de `css/base.css`.
+**Diseño.** Café tostado `#14100d`, marfil `#f4ede2` y ámbar `#e9a23b`. Títulos en Marcellus y textos en Hanken Grotesk.
 
 ## Cambiar cosas
 
-- **Agregar un plato a la carta:** copia una `<section class="menu-slide">` de `menu.html` y cambia `id`, `data-img`, `data-color`, `--c` y los textos. El pincho lateral se actualiza solo.
-- **Fotos:** las optimizadas están en `assets/platos/` y las originales en `assets/originales/`.
+- **Agregar un plato a la carta:** copia una `<section class="menu-slide">` de `menu.html` y cambia `id`, la foto y los textos. El índice lateral se actualiza solo.
+- **Fotos:** los platos están en `assets/platos/`, los ambientes en `assets/escenas/` y las originales en `assets/originales/`.
 - **Reglas de reserva:** objeto `CONFIG` en `js/reservas-store.js`.
 
 | Regla | Valor actual |
@@ -71,4 +63,4 @@ Los colores salen de la cocina peruana y de los carteles chicha. Títulos en Ran
 
 ## Créditos
 
-[GSAP](https://gsap.com) (licencia estándar gratuita). Ranchers y Familjen Grotesk (SIL OFL, en `assets/fuentes/`).
+Fotos de ambiente (`assets/escenas/`): [Unsplash](https://unsplash.com/license), son referenciales y conviene cambiarlas por fotos propias del local. Animación: [GSAP](https://gsap.com) (licencia estándar gratuita) y [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Letras: Marcellus y Hanken Grotesk (SIL OFL).

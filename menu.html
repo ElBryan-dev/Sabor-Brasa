@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carta | Sabor a Brasa</title>
     <meta name="description" content="Carta de Sabor a Brasa: pollo a la brasa, parrillas, guarniciones y bebidas peruanas.">
-    <meta name="theme-color" content="#240a1f">
+    <meta name="theme-color" content="#14100d">
     <link rel="icon" href="assets/llama.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fuentes/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fuentes/marcellus.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/carta.css">
 </head>
@@ -24,12 +24,11 @@
         </nav>
         <a href="index.html#reservas" class="btn-primary menu-reserve-btn">Reservar mesa</a>
     </header>
+    <div class="escenario" id="escenario" aria-hidden="true"></div>
 
-    <canvas class="lienzo-carta" id="lienzo-carta" aria-hidden="true"></canvas>
-
-    <!-- Para agregar un plato: copia una <section>, cambia id, data-img, data-color y textos -->
+    <!-- Para agregar un plato: copia una <section>, cambia id, foto y textos -->
     <main class="magazine-container" tabindex="-1">
-        <section class="menu-slide" id="pollo-entero" data-img="assets/platos/pollo-entero.webp" data-color="#ff4a1c" data-foco=".3,.4" style="--c:#ff4a1c;--t:#240a1f">
+        <section class="menu-slide" id="pollo-entero">
             <div class="slide-image"><img src="assets/platos/pollo-entero.webp" alt="Pollo Entero" fetchpriority="high"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Pollo entero</h2>
@@ -38,7 +37,7 @@
                 <p class="dish-tag">Maridaje sugerido: Chicha Morada artesanal o Cerveza Cusqueña Trigo</p>
             </div>
         </section>
-        <section class="menu-slide" id="medio-pollo" data-img="assets/platos/medio-pollo.webp" data-color="#ffb21a" data-foco=".5,.6" style="--c:#ffb21a;--t:#240a1f">
+        <section class="menu-slide" id="medio-pollo">
             <div class="slide-image"><img src="assets/platos/medio-pollo.webp" alt="Medio Pollo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Medio pollo</h2>
@@ -46,7 +45,7 @@
                 <p class="slide-description">La mitad de nuestra perfección. Ideal para compartir o para un apetito voraz que busca el equilibrio entre pecho y pierna.</p>
             </div>
         </section>
-        <section class="menu-slide" id="cuarto-pollo" data-img="assets/platos/cuarto-pollo.webp" data-color="#f0468a" data-foco=".42,.62" style="--c:#f0468a;--t:#240a1f">
+        <section class="menu-slide" id="cuarto-pollo">
             <div class="slide-image"><img src="assets/platos/cuarto-pollo.webp" alt="Cuarto Pollo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Cuarto de pollo</h2>
@@ -54,7 +53,7 @@
                 <p class="slide-description">Tu presa favorita, ya sea pierna o pecho, acompañada de la sazón que nos caracteriza. La medida justa del sabor.</p>
             </div>
         </section>
-        <section class="menu-slide" id="parrilla" data-img="assets/platos/parrilla.webp" data-color="#240a1f" data-foco=".55,.5" style="--c:#240a1f;--t:#fff3d6">
+        <section class="menu-slide" id="parrilla">
             <div class="slide-image"><img src="assets/platos/parrilla.webp" alt="Tabla de parrilla con carnes, choclo y papas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Parrilla Sabor</h2>
@@ -63,7 +62,7 @@
                 <p class="dish-tag">Recomendación del Chef: Término medio-tres cuartos con ají de la casa</p>
             </div>
         </section>
-        <section class="menu-slide" id="anticuchos" data-img="assets/platos/anticuchos.webp" data-color="#ffb21a" data-foco=".5,.5" style="--c:#ffb21a;--t:#240a1f">
+        <section class="menu-slide" id="anticuchos">
             <div class="slide-image"><img src="assets/platos/anticuchos.webp" alt="Anticuchos a la parrilla con choclo y papas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Anticuchos selectos</h2>
@@ -71,7 +70,7 @@
                 <p class="slide-description">Tres palitos de corazón de res seleccionados, macerados en ají panca y especias ancestrales. Servidos con papas doradas y choclo tierno.</p>
             </div>
         </section>
-        <section class="menu-slide" id="bife" data-img="assets/platos/bife.webp" data-color="#ff4a1c" data-foco=".5,.6" style="--c:#ff4a1c;--t:#240a1f">
+        <section class="menu-slide" id="bife">
             <div class="slide-image"><img src="assets/platos/bife.webp" alt="Bife Chorizo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Bife de chorizo</h2>
@@ -80,7 +79,7 @@
                 <p class="dish-tag">Maridaje sugerido: Copa de Malbec Reserva</p>
             </div>
         </section>
-        <section class="menu-slide" id="papas" data-img="assets/platos/papas.webp" data-color="#ffcf3f" data-foco=".5,.45" style="--c:#ffcf3f;--t:#240a1f">
+        <section class="menu-slide" id="papas">
             <div class="slide-image"><img src="assets/platos/papas.webp" alt="Papas Artesanas" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Papas artesanas</h2>
@@ -88,7 +87,7 @@
                 <p class="slide-description">Papas amarillas seleccionadas, cortadas a mano cada mañana y fritas en dos tiempos para lograr ese exterior crujiente y corazón suave.</p>
             </div>
         </section>
-        <section class="menu-slide" id="ensalada" data-img="assets/platos/ensalada.webp" data-color="#c7e04b" data-foco=".5,.55" style="--c:#c7e04b;--t:#240a1f">
+        <section class="menu-slide" id="ensalada">
             <div class="slide-image"><img src="assets/platos/ensalada.webp" alt="Ensalada de lechuga, palta, tomate y zanahoria" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Ensalada Brasa</h2>
@@ -96,7 +95,7 @@
                 <p class="slide-description">Mix de lechugas orgánicas, palta madura, tomate cherry, hilos de zanahoria y nuestro aliño secreto de la casa. Frescura pura.</p>
             </div>
         </section>
-        <section class="menu-slide" id="arroz" data-img="assets/platos/arroz.webp" data-color="#fff3d6" data-foco=".5,.5" style="--c:#fff3d6;--t:#240a1f">
+        <section class="menu-slide" id="arroz">
             <div class="slide-image"><img src="assets/platos/arroz.webp" alt="Arroz Choclo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Arroz con choclo</h2>
@@ -104,15 +103,15 @@
                 <p class="slide-description">Arroz graneado con granos de choclo tierno y un toque de mantequilla artesanal. El acompañante clásico y reconfortante.</p>
             </div>
         </section>
-        <section class="menu-slide" id="incagold" data-img="" data-color="#240a1f" data-foco=".5,.5" style="--c:#240a1f;--t:#ffb21a">
-            <div class="slide-image"></div>
+        <section class="menu-slide" id="incagold">
+            <div class="slide-image"><img src="assets/escenas/dorada.webp" alt="Bebida dorada con hielo" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Inca Gold</h2>
                 <p class="slide-price">S/ 10.00</p>
                 <p class="slide-description">El acompañante indiscutible. La bebida dorada que realza cada sabor de nuestra brasa. Fría, burbujeante, esencial.</p>
             </div>
         </section>
-        <section class="menu-slide" id="chicha" data-img="assets/platos/chicha.webp" data-color="#f0468a" data-foco=".55,.5" style="--c:#f0468a;--t:#240a1f">
+        <section class="menu-slide" id="chicha">
             <div class="slide-image"><img src="assets/platos/chicha.webp" alt="Chicha Morada" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Chicha morada</h2>
@@ -120,7 +119,7 @@
                 <p class="slide-description">Elaborada artesanalmente con maíz morado, piña, membrillo y especias. El sabor de la tradición peruana en cada sorbo.</p>
             </div>
         </section>
-        <section class="menu-slide" id="limonada" data-img="assets/platos/limonada.webp" data-color="#c7e04b" data-foco=".55,.5" style="--c:#c7e04b;--t:#240a1f">
+        <section class="menu-slide" id="limonada">
             <div class="slide-image"><img src="assets/platos/limonada.webp" alt="Limonada Frozen" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">Limonada frozen</h2>
@@ -128,7 +127,7 @@
                 <p class="slide-description">Refrescante mezcla de limones seleccionados, granizada a la perfección con un toque de hierbabuena fresca. Ideal para el verano.</p>
             </div>
         </section>
-        <section class="menu-slide cta-slide" id="reservar" data-img="assets/platos/local.webp" data-color="#240a1f" data-foco=".5,.4" style="--c:#240a1f;--t:#fff3d6">
+        <section class="menu-slide cta-slide" id="reservar">
             <div class="slide-image"><img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa con el horno encendido" loading="lazy" decoding="async"></div>
             <div class="slide-content">
                 <h2 class="slide-title">¿Se te antojó?</h2>
@@ -141,12 +140,11 @@
         </section>
     </main>
 
-    <!-- El pincho lateral se genera desde JS según los platos -->
+    <!-- El índice lateral se genera desde JS según los platos -->
     <nav class="magazine-nav" aria-label="Platos"></nav>
 
     <script src="js/vendor/gsap.min.js"></script>
     <script src="js/vendor/SplitText.min.js"></script>
-    <script src="js/fx/quemado.js"></script>
     <script src="js/menu.js"></script>
 </body>
 </html>

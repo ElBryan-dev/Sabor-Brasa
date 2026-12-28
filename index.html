@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sabor a Brasa | Pollo a la brasa en Miraflores</title>
     <meta name="description" content="Pollo a la brasa marinado 24 horas y asado al carbón. Mira la carta y reserva tu mesa en línea.">
-    <meta name="theme-color" content="#240a1f">
+    <meta name="theme-color" content="#14100d">
     <link rel="icon" href="assets/llama.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fuentes/ranchers.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fuentes/marcellus.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/inicio.css">
     <script>
@@ -27,49 +27,25 @@
                 <li><a href="#reservas" class="btn-primary">Reservar mesa</a></li>
             </ul>
         </nav>
-        <button type="button" class="sonido" id="sonido" aria-pressed="false" aria-label="Sonido de la brasa" title="Sonido de la brasa">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 10 4 4m0-4-4 4"/></svg>
-        </button>
         <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </header>
 
     <main>
-        <!-- Escena 1: el título arde, se consume y deja ver el proceso -->
-        <section class="escena" id="inicio">
-            <span class="ancla" id="nosotros"></span>
-            <div class="escena-fija">
-                <canvas class="lienzo" id="lienzo-proceso" aria-hidden="true"></canvas>
-
-                <div class="pasos">
-                    <article class="paso" style="--c:#f0468a">
-                        <img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa: el horno encendido con los pollos girando" width="1024" height="1126" loading="lazy">
-                        <div class="paso-texto">
-                            <h2>Aquí manda el horno</h2>
-                            <p>Combinamos la calidez de la tradición con un entorno sofisticado, para momentos especiales en familia o con amigos.</p>
-                        </div>
-                    </article>
-                    <article class="paso" style="--c:#ffb21a">
-                        <img src="assets/platos/pollo-entero.webp" alt="Pollo a la brasa entero con papas, ensalada y cremas" width="1000" height="706" loading="lazy">
-                        <div class="paso-texto">
-                            <h2><span class="cuenta" id="cuenta">24</span> horas marinando</h2>
-                            <p>El pollo descansa un día entero en nuestra receta secreta de especias peruanas.</p>
-                        </div>
-                    </article>
-                    <article class="paso" style="--c:#ff4a1c">
-                        <img src="assets/platos/medio-pollo.webp" alt="Medio pollo a la brasa recién servido" width="1500" height="1000" loading="lazy">
-                        <div class="paso-texto">
-                            <h2>Al carbón, hasta dorar</h2>
-                            <p>Sale del fuego con la piel crocante y la carne jugosa. De ahí, directo a tu mesa.</p>
-                        </div>
-                    </article>
+        <!-- Portada: la foto se abre a pantalla completa al bajar -->
+        <section class="portada" id="inicio">
+            <div class="portada-fija">
+                <div class="portada-foto">
+                    <picture>
+                        <source media="(max-width: 860px)" srcset="assets/escenas/portada-movil.webp">
+                        <img src="assets/escenas/portada.webp" alt="Pollo dorado recién salido del fuego, sobre madera oscura" width="2000" height="1636" fetchpriority="high">
+                    </picture>
                 </div>
-
-                <div class="hero">
-                    <canvas class="lienzo" id="lienzo-fuego" aria-hidden="true"></canvas>
-                    <h1 class="titulo" id="titulo"><span>Sabor</span> <span>a Brasa</span></h1>
-                    <div class="hero-pie">
-                        <p>Tradición que se siente, sabor que trasciende.</p>
-                        <div class="hero-acciones">
+                <canvas class="chispas" id="chispas" aria-hidden="true"></canvas>
+                <div class="portada-texto">
+                    <h1>Tradición que se siente, sabor que trasciende</h1>
+                    <div class="portada-pie">
+                        <p>Pollo a la brasa marinado 24 horas y asado al carbón, en Miraflores.</p>
+                        <div class="acciones">
                             <a href="#reservas" class="btn-primary btn-grande">Reservar mesa</a>
                             <a href="menu.html" class="btn-borde btn-grande">Ver la carta</a>
                         </div>
@@ -78,83 +54,78 @@
             </div>
         </section>
 
-        <!-- Escena 2: los platos giran ensartados en el asador -->
-        <section class="asador" id="menu" aria-labelledby="asador-titulo">
-            <div class="asador-fijo">
-                <h2 class="asador-titulo" id="asador-titulo">Del asador a tu mesa</h2>
-                <div class="asador-ficha" aria-hidden="true">
-                    <p class="ficha-nombre" id="ficha-nombre">Pollo entero</p>
-                    <p class="ficha-desc" id="ficha-desc">La especialidad que nos define, dorada y jugosa.</p>
-                </div>
-                <div class="parrilla-3d">
-                    <span class="fierro" aria-hidden="true"></span>
-                    <div class="piezas" id="piezas">
-                    <a class="pieza" href="menu.html#pollo-entero" data-nombre="Pollo entero" data-precio="72.00" data-desc="La especialidad que nos define, dorada y jugosa." style="--c:#ff3b12;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/pollo-entero-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 72</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/pollo-entero-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Pollo entero</span>
-                        <span class="pieza-texto"><strong>Pollo entero</strong> <span>S/ 72.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#medio-pollo" data-nombre="Medio pollo" data-precio="38.00" data-desc="El equilibrio entre pecho y pierna." style="--c:#ffb21a;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/medio-pollo-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 38</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/medio-pollo-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Medio pollo</span>
-                        <span class="pieza-texto"><strong>Medio pollo</strong> <span>S/ 38.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#parrilla" data-nombre="Parrilla Sabor" data-precio="85.00" data-desc="Bife de chorizo, anticuchos de corazón y chuleta de cerdo." style="--c:#f0468a;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/parrilla-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 85</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/parrilla-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Parrilla Sabor</span>
-                        <span class="pieza-texto"><strong>Parrilla Sabor</strong> <span>S/ 85.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#anticuchos" data-nombre="Anticuchos selectos" data-precio="32.00" data-desc="Tres palitos macerados en ají panca, con papas doradas y choclo." style="--c:#ffb21a;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/anticuchos-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 32</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/anticuchos-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Anticuchos selectos</span>
-                        <span class="pieza-texto"><strong>Anticuchos selectos</strong> <span>S/ 32.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#bife" data-nombre="Bife de chorizo" data-precio="65.00" data-desc="Corte de 350 g, al término que elijas." style="--c:#ff3b12;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/bife-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 65</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/bife-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Bife de chorizo</span>
-                        <span class="pieza-texto"><strong>Bife de chorizo</strong> <span>S/ 65.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#papas" data-nombre="Papas artesanas" data-precio="15.00" data-desc="Papa amarilla cortada a mano cada mañana y frita en dos tiempos." style="--c:#c7e04b;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/papas-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 15</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/papas-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Papas artesanas</span>
-                        <span class="pieza-texto"><strong>Papas artesanas</strong> <span>S/ 15.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#chicha" data-nombre="Chicha morada" data-precio="12.00" data-desc="Maíz morado, piña, membrillo y especias." style="--c:#f0468a;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/chicha-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 12</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/chicha-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Chicha morada</span>
-                        <span class="pieza-texto"><strong>Chicha morada</strong> <span>S/ 12.00</span></span>
-                    </a>
-                    <a class="pieza" href="menu.html#limonada" data-nombre="Limonada frozen" data-precio="14.00" data-desc="Granizada, con un toque de hierbabuena fresca." style="--c:#c7e04b;--t:#240a1f">
-                        <span class="cara cara-foto"><img src="assets/platos/limonada-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-precio" aria-hidden="true">S/ 14</span>
-                        <span class="cara cara-foto cara-atras" aria-hidden="true"><img src="assets/platos/limonada-720.webp" alt="" loading="lazy" width="720" height="720"></span>
-                        <span class="cara cara-nombre" aria-hidden="true">Limonada frozen</span>
-                        <span class="pieza-texto"><strong>Limonada frozen</strong> <span>S/ 14.00</span></span>
-                    </a>
+        <!-- Nosotros -->
+        <section class="nosotros" id="nosotros">
+            <div class="container nosotros-grid">
+                <p class="manifiesto">Combinamos la calidez de la tradición con un entorno sofisticado, para momentos especiales en familia o con amigos.</p>
+                <figure class="revela nosotros-foto"><img src="assets/platos/local.webp" alt="Interior de Sabor a Brasa: el horno encendido con los pollos girando" width="1024" height="1126" loading="lazy"></figure>
+            </div>
+        </section>
+
+        <!-- Proceso: tres fotos que se descubren una sobre otra -->
+        <section class="proceso" aria-label="Cómo lo preparamos">
+            <div class="proceso-fijo">
+                <article class="paso">
+                    <div class="paso-foto"><img src="assets/escenas/especias.webp" alt="Cucharas con especias molidas sobre fondo negro" loading="lazy"></div>
+                    <div class="paso-texto"><h2>24 horas marinando</h2><p>El pollo descansa un día entero en nuestra receta secreta de especias peruanas.</p></div>
+                </article>
+                <article class="paso">
+                    <div class="paso-foto"><img src="assets/escenas/carbon.webp" alt="Carne sobre la parrilla con llamas y carbón encendido" loading="lazy"></div>
+                    <div class="paso-texto"><h2>Al carbón, sin apuro</h2><p>Fuego vivo y paciencia, hasta que la piel queda crocante y la carne jugosa.</p></div>
+                </article>
+                <article class="paso">
+                    <div class="paso-foto"><img src="assets/platos/medio-pollo.webp" alt="Medio pollo a la brasa recién servido" loading="lazy"></div>
+                    <div class="paso-texto"><h2>Directo a tu mesa</h2><p>Con papas doradas, ensalada fresca y las cremas de la casa.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Platos: recorrido horizontal -->
+        <section class="platos" id="menu" aria-labelledby="platos-titulo">
+            <div class="platos-fijo">
+                <div class="platos-pista">
+                    <div class="platos-intro">
+                        <h2 id="platos-titulo">Lo que sale de la brasa</h2>
+                        <a href="menu.html" class="btn-borde btn-grande">Ver la carta completa</a>
                     </div>
+                    <a class="plato alto" href="menu.html#pollo-entero">
+                        <span class="plato-marco"><img src="assets/platos/pollo-entero.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Pollo entero</strong><span class="precio">S/ 72.00</span><small>Marinado 24 horas y asado al carbón.</small></span>
+                    </a>
+                    <a class="plato " href="menu.html#medio-pollo">
+                        <span class="plato-marco"><img src="assets/platos/medio-pollo.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Medio pollo</strong><span class="precio">S/ 38.00</span><small>El equilibrio entre pecho y pierna.</small></span>
+                    </a>
+                    <a class="plato ancho" href="menu.html#parrilla">
+                        <span class="plato-marco"><img src="assets/platos/parrilla.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Parrilla Sabor</strong><span class="precio">S/ 85.00</span><small>Bife de chorizo, anticuchos y chuleta de cerdo.</small></span>
+                    </a>
+                    <a class="plato alto" href="menu.html#anticuchos">
+                        <span class="plato-marco"><img src="assets/platos/anticuchos.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Anticuchos selectos</strong><span class="precio">S/ 32.00</span><small>Macerados en ají panca, con papas y choclo.</small></span>
+                    </a>
+                    <a class="plato " href="menu.html#bife">
+                        <span class="plato-marco"><img src="assets/platos/bife.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Bife de chorizo</strong><span class="precio">S/ 65.00</span><small>Corte de 350 g, al término que elijas.</small></span>
+                    </a>
+                    <a class="plato ancho" href="menu.html#papas">
+                        <span class="plato-marco"><img src="assets/platos/papas.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Papas artesanas</strong><span class="precio">S/ 15.00</span><small>Papa amarilla cortada a mano cada mañana.</small></span>
+                    </a>
+                    <a class="plato alto" href="menu.html#chicha">
+                        <span class="plato-marco"><img src="assets/platos/chicha.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Chicha morada</strong><span class="precio">S/ 12.00</span><small>Maíz morado, piña, membrillo y especias.</small></span>
+                    </a>
+                    <a class="plato " href="menu.html#limonada">
+                        <span class="plato-marco"><img src="assets/platos/limonada.webp" alt="" loading="lazy"></span>
+                        <span class="plato-pie"><strong>Limonada frozen</strong><span class="precio">S/ 14.00</span><small>Granizada, con hierbabuena fresca.</small></span>
+                    </a>
                 </div>
-                <canvas class="lienzo carbones" id="lienzo-carbones" aria-hidden="true"></canvas>
-                <a href="menu.html" class="btn-primary btn-grande asador-cta">Ver la carta completa</a>
             </div>
         </section>
 
         <!-- Reservas -->
         <section id="reservas" class="reservas" aria-labelledby="reservas-titulo">
-            <div class="borde-quemado" aria-hidden="true"></div>
             <div class="container reservas-grid">
                 <div class="reservas-intro">
                     <h2 id="reservas-titulo">Reserva tu mesa</h2>
@@ -202,8 +173,7 @@
                         <div class="form-group campo-zona">
                             <label for="zone" id="zone-label">Zona</label>
                             <select id="zone" name="zone" required></select>
-                            <div class="plano" id="plano" role="group" aria-labelledby="zone-label" hidden></div>
-                            <p class="leyenda-sillas">Cada punto es un asiento. Rosado: ocupado a esa hora. Amarillo: el tuyo.</p>
+                            <div class="zonas" id="plano" role="group" aria-labelledby="zone-label" hidden></div>
                             <small class="field-hint" id="zone-hint"></small>
                             <small class="field-error" data-error-for="zone"></small>
                         </div>
@@ -297,7 +267,7 @@
 
     <!-- Modal de Confirmación de Reserva VIP -->
     <div id="reservation-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-card ticket">
+        <div class="modal-card" data-lenis-prevent>
             <button class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana">&times;</button>
             <h3 class="modal-title" id="modal-title">Tu mesa está apartada</h3>
             <p class="modal-subtitle">Guarda tu código: lo necesitas para consultar, cambiar o cancelar tu reserva.</p>
@@ -375,9 +345,7 @@
     <script src="js/vendor/gsap.min.js"></script>
     <script src="js/vendor/ScrollTrigger.min.js"></script>
     <script src="js/vendor/SplitText.min.js"></script>
-    <script src="js/fx/fuego.js"></script>
-    <script src="js/fx/quemado.js"></script>
-    <script src="js/fx/crepitar.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
     <script src="js/reservas-store.js"></script>
     <script src="js/app.js"></script>
     <script src="js/inicio.js"></script>

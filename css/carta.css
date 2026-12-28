@@ -1,64 +1,59 @@
 /* ==========================================================================
-   Carta: un plato por pantalla. Con WebGL (html.fx) color y foto los pinta el
-   lienzo y se queman al avanzar; sin él, cada sección trae su propio fondo.
+   Carta: foto a sangre a un lado, plato al otro.
    ========================================================================== */
-:root { --cab: 68px; }
-.carta { height: 100dvh; overflow: hidden; }
-.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.lienzo-carta { position: fixed; inset: var(--cab) 0 0; width: 100%; height: calc(100dvh - var(--cab)); display: none; }
-.fx .lienzo-carta { display: block; }
-
-.menu-header { position: relative; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: var(--cab); padding: 0 clamp(1.25rem, 3vw, 2.5rem); background: var(--morada); }
+.carta { height: 100vh; height: 100dvh; overflow: hidden; }
+.menu-header { position: fixed; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem); background: linear-gradient(rgb(20 16 13 / .85), transparent); }
 .menu-reserve-btn { justify-self: end; }
-.category-nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
-.cat-pill { flex: none; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 10px; background: transparent; font-weight: 700; transition: background-color .3s, color .3s; }
-.cat-pill:hover { color: var(--aji); }
-.cat-pill.active { background: var(--aji); color: var(--morada); }
-
-.magazine-container { position: relative; height: calc(100dvh - var(--cab)); overflow-y: scroll; scroll-snap-type: y mandatory; outline: none; scrollbar-width: none; }
+.category-nav { display: flex; gap: clamp(.25rem, 1.5vw, 1.5rem); }
+.cat-pill { position: relative; min-height: 44px; padding: 0 .6rem; border: 0; background: none; font-weight: 500; white-space: nowrap; transition: color .3s; }
+.cat-pill::after { content: ''; position: absolute; inset: auto .6rem 7px; height: 1px; background: var(--ambar); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--sale); }
+.cat-pill.active { color: var(--ambar-claro); }
+:is(.cat-pill.active, .cat-pill:hover)::after { transform: scaleX(1); transform-origin: left; }
+.magazine-container { position: relative; z-index: 2; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; outline: none; }
 .magazine-container::-webkit-scrollbar { display: none; }
-.menu-slide { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--c); color: var(--t); --foco: var(--t); }
-.fx .menu-slide { background: none; }
-.slide-image { height: 100%; min-height: 0; }
-.slide-image img { width: 100%; height: 100%; object-fit: cover; }
-.slide-image:empty { background: radial-gradient(circle at 50% 40%, #ffd54a, #d98200); }
-.fx .slide-image > img { opacity: 0; }
-.fx .slide-image:empty { background: none; }
-.menu-slide:nth-child(odd) .slide-image { order: 2; }
-.slide-content { padding: 2rem clamp(4.5rem, 7vw, 7rem) 2rem clamp(1.25rem, 5vw, 5rem); }
-.menu-slide:nth-child(even) .slide-content { padding-left: clamp(3rem, 7vw, 7rem); }
-.slide-title { font-size: clamp(3.5rem, min(9vw, 21vh), 9.5rem); line-height: .88; }
-.slide-title div { will-change: transform; }
-.slide-price { margin-top: 1.6rem; font-family: var(--cartel); font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1; }
-.slide-description { max-width: 44ch; margin-top: 1.25rem; font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 500; }
-.dish-tag { max-width: 44ch; margin-top: 1.25rem; padding-top: 1rem; border-top: 2px dashed currentColor; font-weight: 700; }
+.menu-slide { display: grid; grid-template-columns: 54% 1fr; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide-image, .escenario > div { overflow: hidden; }
+.slide-image img, .escenario img { width: 100%; height: 100%; object-fit: cover; }
+.slide-content { align-self: center; max-width: 36rem; padding: 6rem clamp(4rem, 7vw, 7rem) 3rem clamp(2rem, 5vw, 5rem); }
+.slide-title { font-size: clamp(2.8rem, min(5.8vw, 12vh), 6rem); line-height: 1; }
+.slide-price { margin: 1.25rem 0; color: var(--ambar); font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.slide-description { max-width: 42ch; font-size: 1.125rem; }
+.dish-tag { max-width: 42ch; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea-clara); color: var(--humo); }
 .cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.cta-slide .slide-title { margin-bottom: 1.25rem; }
 
-/* Pincho: un trozo por plato */
-.magazine-nav { position: fixed; right: 1rem; top: calc(50% + var(--cab) / 2); z-index: 9; display: flex; flex-direction: column; translate: 0 -50%; }
-.magazine-nav::before { content: ''; position: absolute; inset: -22px auto -30px 50%; width: 4px; margin-left: -2px; border-radius: 4px; background: var(--morada); box-shadow: 0 0 0 1.5px var(--crema); }
-.dot { position: relative; display: grid; place-items: center; width: 32px; height: clamp(24px, 5.2vh, 36px); border: 0; background: none; }
-.dot::before { content: ''; width: 18px; height: 16px; border: 2px solid var(--crema); border-radius: 6px; background: var(--morada); transition: transform .45s var(--rebote), background-color .3s; }
-.dot:hover::before { background: var(--rosado); }
-.dot.active::before { background: var(--aji); border-color: var(--morada); transform: scale(1.55) rotate(-8deg); }
-.dot::after { content: attr(data-label); position: absolute; right: 115%; padding: .3rem .7rem; border-radius: 8px; background: var(--morada); color: var(--crema); font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .2s, transform .3s var(--sale); }
-.dot:hover::after, .dot:focus-visible::after { opacity: 1; transform: none; }
+/* Con animación, las fotos viven en un escenario fijo detrás del texto */
+.escenario { display: none; }
+.fx .escenario { position: fixed; inset: 0 46% 0 0; z-index: 1; display: block; overflow: hidden; }
+.fx .escenario > div { position: absolute; inset: 0; visibility: hidden; }
+.fx .slide-image { visibility: hidden; }
+
+.magazine-nav { position: fixed; right: clamp(.5rem, 2vw, 1.75rem); top: 50%; z-index: 20; display: grid; transform: translateY(-50%); }
+.dot { position: relative; width: 44px; height: min(30px, 5.6vh); border: 0; background: none; }
+.dot::before { content: ''; position: absolute; right: 8px; top: 50%; width: 12px; height: 1px; background: var(--humo); transition: width .5s var(--sale), background-color .3s; }
+.dot.active::before { width: 28px; background: var(--ambar); }
+.dot::after { content: attr(data-label); position: absolute; right: 48px; top: 50%; padding: .3rem .75rem; background: var(--marfil); color: var(--noche); font-size: .9375rem; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(8px, -50%); transition: opacity .25s, transform .4s var(--sale); }
+.dot:is(:hover, :focus-visible)::after { opacity: 1; transform: translate(0, -50%); }
 
 @media (max-width: 860px) {
-    :root { --cab: 112px; }
-    .menu-header { grid-template-columns: 1fr auto; gap: 0; align-content: center; padding-block: .4rem; }
-    .category-nav { grid-row: 2; grid-column: 1 / -1; margin-inline: -.5rem; }
-    .cat-pill { padding: 0 .8rem; }
-    .menu-slide { grid-template-columns: 1fr; grid-template-rows: 47% 53%; }
-    .menu-slide .slide-image, .menu-slide:nth-child(odd) .slide-image { order: 0; }
-    .menu-slide .slide-content, .menu-slide:nth-child(even) .slide-content { align-self: center; padding: .5rem 3.25rem .5rem 1.25rem; }
-    .slide-title { font-size: clamp(2.75rem, min(15vw, 9vh), 5rem); }
-    .slide-price { margin-top: .85rem; }
-    .slide-description { margin-top: .6rem; line-height: 1.4; }
-    .dish-tag { margin-top: .6rem; padding-top: .6rem; line-height: 1.35; }
-    .cta-actions { margin-top: 1rem; }
-    .magazine-nav { right: .35rem; }
-    .dot { height: clamp(24px, 4.2vh, 32px); }
-    .dot::before { width: 14px; height: 12px; }
+    .menu-header { grid-template-columns: 1fr auto; gap: .25rem 1rem; padding: .6rem 1rem .25rem; background: var(--noche); }
+    .category-nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; margin-inline: -.6rem; justify-content: space-between; }
+    .cat-pill { flex: none; }
+    .menu-slide { grid-template: calc(46% + 3rem) 1fr / 100%; }
+    .slide-image { padding-top: 0; }
+    .fx .escenario { inset: 0 0 auto; height: calc(46% + 3rem); }
+    .slide-content { align-self: start; max-width: none; padding: 1.5rem 1.25rem 1rem; }
+    .slide-title { font-size: clamp(2.2rem, min(10.5vw, 7vh), 3.5rem); }
+    .slide-price { margin: .5rem 0 .75rem; font-size: 1.25rem; }
+    .slide-description { font-size: 1rem; line-height: 1.5; }
+    .dish-tag { margin-top: .85rem; padding-top: .75rem; font-size: .9375rem; line-height: 1.45; }
+    .cta-actions { margin-top: 1.25rem; }
+    .magazine-nav { display: none; }
 }
-@media (max-height: 640px) { .slide-description { font-size: 1rem; } .dish-tag { display: none; } }
+@media (max-height: 640px) and (max-width: 860px) {
+    .dish-tag { display: none; }
+    .menu-slide { grid-template-rows: 38% 1fr; }
+    .fx .escenario { height: 38%; }
+    .slide-content { padding-top: 1rem; }
+    .cta-actions .btn-grande { min-height: 46px; padding: .5rem 1rem; }
+}

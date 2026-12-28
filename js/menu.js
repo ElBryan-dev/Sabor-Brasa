@@ -7,7 +7,7 @@
     const nav = document.querySelector('.magazine-nav');
     if (!container || !slides.length) return;
 
-    let current = 0;
+    let current = 0, alCambiar = null;
 
     // Índice de inicio de cada categoría (según el slide al que apunta cada pill)
     const pillStarts = pills.map(p => slides.findIndex(s => s.id === p.dataset.target));
@@ -49,6 +49,8 @@
             if (j === activePill) p.setAttribute('aria-current', 'true');
             else p.removeAttribute('aria-current');
         });
+
+        alCambiar?.(i);
 
         // En móvil, mantener visible la categoría activa en la barra
         if (activePill !== -1 && pills[activePill].scrollIntoView && window.innerWidth < 768) {
@@ -96,41 +98,31 @@
     const destino = location.hash && document.getElementById(location.hash.slice(1));
     if (slides.includes(destino)) destino.scrollIntoView({ behavior: 'instant' });
 
-    // ---- Efecto: cada plato se quema y deja ver el siguiente ----
-    if (quieto || !window.gsap || location.protocol === 'file:') return;
-    const lienzo = document.getElementById('lienzo-carta');
-    const movil = matchMedia('(max-width: 860px)');
-    const fx = Quemado.crear(lienzo, slides.map(s => ({
-        src: s.dataset.img, color: s.dataset.color, foco: s.dataset.foco.split(',').map(Number), tipo: s.dataset.img ? 'foto' : 'gaseosa'
-    })), {
-        dir: [.12, 1],
-        // la foto alterna de lado en escritorio; en el celular va arriba
-        rect: i => movil.matches ? [-.1, -.1, 1.1, .5] : i % 2 ? [-.1, -.1, .52, 1.1] : [.48, -.1, 1.1, 1.1]
+    // ---- Transición: la foto nueva cubre a la anterior como un telón ----
+    if (quieto || !window.gsap || !window.SplitText) return;
+    const raiz = document.documentElement, escenario = document.getElementById('escenario');
+    const fotos = slides.map(s => {
+        const d = document.createElement('div'), im = s.querySelector('.slide-image img').cloneNode();
+        im.alt = ''; im.loading = 'eager'; d.append(im); escenario.append(d);
+        return { d, im };
     });
-    if (!fx) return;
-    document.documentElement.classList.add('fx');
-    lienzo.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('fx'));
-
-    const textos = slides.map(s => s.querySelector('.slide-content'));
-    const letras = [];
-    let ultimo = -1;
-    function entra(i) {
-        if (i === ultimo) return; ultimo = i;
-        const t = slides[i].querySelector('.slide-title');
-        letras[i] = letras[i] || new SplitText(t, { type: 'words,chars' }).chars;
-        gsap.fromTo(letras[i], { yPercent: 60, rotation: 12, scale: .7 }, { yPercent: 0, rotation: 0, scale: 1, duration: .8, stagger: .022, ease: 'back.out(2)', overwrite: true });
-        const resto = [...textos[i].children].filter(x => x !== t);
-        gsap.fromTo(resto, { y: 28 }, { y: 0, duration: .7, stagger: .07, delay: .1, ease: 'power3.out', overwrite: true });
+    raiz.classList.add('fx');
+    let visto = -1, capa = 1; const partidos = [];
+    function muestra(i) {
+        if (i === visto) return;
+        const baja = i > visto, antes = fotos[visto], { d, im } = fotos[i];
+        gsap.killTweensOf([d, im]);
+        gsap.set(d, { visibility: 'visible', zIndex: ++capa });
+        gsap.fromTo(d, { clipPath: baja ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.15, ease: 'expo.inOut', onComplete: () => fotos.forEach((f, j) => { if (j !== visto && f.d !== d) gsap.set(f.d, { visibility: 'hidden' }); }) });
+        gsap.fromTo(im, { scale: 1.35, yPercent: baja ? 18 : -18 }, { scale: 1.04, yPercent: 0, duration: 1.5, ease: 'expo.inOut' });
+        gsap.to(im, { scale: 1.12, duration: 14, delay: 1.5, ease: 'none' }); // acercamiento lento mientras se lee
+        if (antes) { gsap.killTweensOf(antes.im); gsap.to(antes.im, { yPercent: baja ? -14 : 14, duration: 1.15, ease: 'expo.inOut' }); }
+        visto = i;
+        const t = slides[i].querySelector('.slide-title'), resto = [...slides[i].querySelector('.slide-content').children].filter(x => x !== t);
+        partidos[i]?.revert();
+        partidos[i] = new SplitText(t, { type: 'lines', mask: 'lines' });
+        gsap.fromTo(partidos[i].lines, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .1, delay: .25, ease: 'expo.out' });
+        gsap.fromTo(resto, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .08, delay: .45, ease: 'power3.out', overwrite: true });
     }
-    let actual = container.scrollTop / container.clientHeight, meta = actual;
-    const lee = () => { meta = container.scrollTop / container.clientHeight; };
-    container.addEventListener('scroll', lee, { passive: true }); addEventListener('resize', lee);
-    gsap.ticker.add((t, dt) => {
-        actual += (meta - actual) * (1 - Math.exp(-dt / 90)); if (Math.abs(meta - actual) < .0005) actual = meta;
-        fx.progreso(actual);
-        textos.forEach((x, i) => { const d = Math.abs(i - meta); const o = Math.max(0, 1 - d * 3.2); if (x._o !== o) { x._o = o; x.style.opacity = o; } });
-        const c = Math.round(meta); if (Math.abs(c - meta) < .3) entra(c); else if (ultimo !== -1 && Math.abs(ultimo - meta) > .5) ultimo = -1;
-    });
-    // El foco de teclado nunca cae en un texto invisible
-    container.addEventListener('focusin', e => { const i = slides.indexOf(e.target.closest('.menu-slide')); if (i > -1 && i !== current) goTo(i); });
+    document.fonts.ready.then(() => { alCambiar = muestra; muestra(current); });
 })();
